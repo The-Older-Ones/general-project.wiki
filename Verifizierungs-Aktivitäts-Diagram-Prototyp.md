@@ -1,1 +1,1 @@
-<img width="593" alt="Verifizierungs Aktivitäts Diagram" src="https://user-images.githubusercontent.com/130102973/235698404-c1e46019-6d3f-48c2-92ce-7208e251dcd8.png">
+<img width="530" alt="Verifzierung_AD" src="https://user-images.githubusercontent.com/130102973/236164044-d89d5004-1833-4852-96c3-f953fec6c995.png">
