@@ -1,11 +1,11 @@
 # Präsentation von jeder Team
-## Backend:
+## Backend
 * UserID anpassen (eventuell verwirrend - lieber username)
 * E-Mail - Verifizierung / Passwort vergessen vielleicht lieber am Ende
-## Frontend: 
+## Frontend
 * UI-Design
 
-## Tickets:
+## Tickets
 * Wenn Issue zu groß: lieber 2 kleinere Issues
 * Planungsprozess bzgl. Komplexität von Tickets - als Team klären
 * Tickets sollen im Team so benutzt werden, sodass es unsere Arbeit vereinfacht (indirekte Kommunikation) - vor allem, weil wir remote arbeiten
@@ -27,7 +27,7 @@
 * bis Montag Bescheid geben
 
 Ziele bis in 3 Wochen:
-Fokus auf Umsetzung von Spiel-Funktionalitäten (
+Fokus auf Umsetzung von Spiel-Funktionalitäten
 Wichtig das User-Management zu finalisieren (Einloggen & Session noch machen)
 E-Mail-Verifizierung & Passwort vergessen erst später
 Synchronisation mit Websockets probieren (keine untersch. Laden-Zeiten - Fairness)
