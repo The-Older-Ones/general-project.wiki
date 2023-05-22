@@ -51,7 +51,7 @@
 
 Die im Rahmen unserer Lehrveranstaltung "Projekt" erstellte Webanwendung Triviosa ist eine interaktive Anwendung, die es den Benutzern ermöglicht, ihr Wissen in verschiedenen Kategorien zu testen und gegeneinander anzutreten. Die Spieler können Fragen aus verschiedenen Schwierigkeitsgraden beantworten und Punkte sammeln, um ihre Platzierung auf der Bestenliste zu verbessern. Das Ziel des Projekts ist es, eine unterhaltsame und lehrreiche Erfahrung für Trivia-Enthusiasten zu bieten.
 
-## Trivia-Spielkonzept
+## Triviosa-Spielkonzept
 
 Das Spiel folgt einem unterhaltsamen Format, das an Spiele wie Nerd Quiz oder Jeopardy erinnert. Den Spielern werden Fragen aus vorher ausgewählten Kategorien gestellt, und sie müssen aus einer Auswahl von Antwortmöglichkeiten die richtige auswählen. Je nach Schwierigkeitsgrad der Frage erhalten die Spieler Punkte für korrekte Antworten. 
 
@@ -84,6 +84,7 @@ Die Verwendung des MERN-Stacks ermöglicht eine effiziente Entwicklung von skali
 Um das Triviosa-Spielprojekt zu entwickeln und auszuführen, sind folgende Komponenten und Technologien erforderlich:
 
 - Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Sie können die neueste stabile Version von der offiziellen [Node.js-Website](https://nodejs.org/) herunterladen und installieren.
+    - Falls es zu Versionproblemen kommen sollte, schauen Sie sich bitte die Sektion [Benötigte Abhängigkeiten mit Versionsnummer](#benötigte-abhängikeiten) an.
 
 - MongoDB: Installieren Sie MongoDB auf Ihrem System, um die Datenbank für das Trivia-Spiel zu verwenden. Sie können MongoDB Community Edition von der offiziellen [MongoDB-Website](https://www.mongodb.com/) herunterladen und den Installationsanweisungen für Ihr Betriebssystem folgen.
 
@@ -111,7 +112,7 @@ Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für d
    - Navigiere in einem Terminalfenster zum `backend`-Verzeichnis und führe den Befehl `npm start` aus, um den Backend-Server zu starten.
    - Navigiere im anderen Terminalfenster zum `frontend`-Verzeichnis und führe den Befehl `npm start` aus, um den Frontend-Entwicklungsserver zu starten.
 
-## Benötigte Abhängigkeiten mit Versionsnummer:
+## Benötigte Abhängigkeiten mit Versionsnummer: <a name="benötigte-abhängigkeiten"></a>
 
 ### Frontend-Technologien und deren Installation:
 
