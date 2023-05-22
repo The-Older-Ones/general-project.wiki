@@ -1,8 +1,8 @@
 # Inhaltsverzeichnis
 
 1. [Einführung](#einführung)
-   - Projektdescription
-   - Trivia-Spielkonzept
+   - Projektbeschreibung
+   - Trivisoa-Spielkonzept
    - Tech Stack und verwendete Technologien
 
 2. [Setup-Anleitung](#setup-anleitung)
@@ -47,17 +47,17 @@
 
 # 1. Einführung <a name="einführung"></a>
 
-## Projektdescription 
+## Projektbeschreibung 
 
-Das Trivia-Spielprojekt ist eine interaktive Anwendung, die es den Benutzern ermöglicht, ihr Wissen in verschiedenen Kategorien zu testen und gegeneinander anzutreten. Die Spieler können Fragen aus verschiedenen Schwierigkeitsgraden beantworten und Punkte sammeln, um ihre Platzierung auf der Bestenliste zu verbessern. Das Ziel des Projekts ist es, eine unterhaltsame und lehrreiche Erfahrung für Trivia-Enthusiasten zu bieten.
+Die im Rahmen unserer Lehrveranstaltung "Projekt" erstellte Webanwendung Triviosa ist eine interaktive Anwendung, die es den Benutzern ermöglicht, ihr Wissen in verschiedenen Kategorien zu testen und gegeneinander anzutreten. Die Spieler können Fragen aus verschiedenen Schwierigkeitsgraden beantworten und Punkte sammeln, um ihre Platzierung auf der Bestenliste zu verbessern. Das Ziel des Projekts ist es, eine unterhaltsame und lehrreiche Erfahrung für Trivia-Enthusiasten zu bieten.
 
 ## Trivia-Spielkonzept
 
-Das Spiel folgt einem klassischen Quiz-Format, bei dem den Spielern eine Frage gestellt wird und sie aus einer Reihe von Antwortmöglichkeiten die richtige auswählen müssen. Je nach Schwierigkeitsgrad der Frage erhält der Spieler eine bestimmte Anzahl von Punkten für eine richtige Antwort. Das Spiel kann in verschiedenen Kategorien gespielt werden, wie z.B. Geografie, Geschichte, Sport oder Unterhaltung.
+Das Spiel folgt einem unterhaltsamen Format, das an Spiele wie Nerd Quiz oder Jeopardy erinnert. Den Spielern werden Fragen aus vorher ausgewählten Kategorien gestellt, und sie müssen aus einer Auswahl von Antwortmöglichkeiten die richtige auswählen. Je nach Schwierigkeitsgrad der Frage erhalten die Spieler Punkte für korrekte Antworten. 
 
 ## Tech Stack und verwendete Technologien
 
-Das Trivia-Spielprojekt basiert auf dem MERN-Stack (MongoDB, Express.js, React.js und Node.js), einer modernen Webentwicklungskombination, die eine effiziente Entwicklung und Skalierbarkeit ermöglicht. Hier sind die Hauptkomponenten des Tech Stacks und die verwendeten Technologien:
+Das Triviosa-Spielprojekt basiert auf dem MERN-Stack (MongoDB, Express.js, React.js und Node.js), einer modernen Webentwicklungskombination, die eine effiziente Entwicklung und Skalierbarkeit ermöglicht. Hier sind die Hauptkomponenten des Tech Stacks und die verwendeten Technologien:
 
 ### Frontend:
 - React.js: Eine leistungsstarke JavaScript-Bibliothek zur Entwicklung von Benutzeroberflächen.
@@ -81,7 +81,7 @@ Die Verwendung des MERN-Stacks ermöglicht eine effiziente Entwicklung von skali
 
 ### Anforderungen an die Entwicklungsumgebung
 
-Um das Trivia-Spielprojekt zu entwickeln und auszuführen, sind folgende Komponenten und Technologien erforderlich:
+Um das Triviosa-Spielprojekt zu entwickeln und auszuführen, sind folgende Komponenten und Technologien erforderlich:
 
 - Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Sie können die neueste stabile Version von der offiziellen [Node.js-Website](https://nodejs.org/) herunterladen und installieren.
 
@@ -110,6 +110,78 @@ Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für d
    - Öffne zwei separate Terminalfenster oder -registerkarten.
    - Navigiere in einem Terminalfenster zum `backend`-Verzeichnis und führe den Befehl `npm start` aus, um den Backend-Server zu starten.
    - Navigiere im anderen Terminalfenster zum `frontend`-Verzeichnis und führe den Befehl `npm start` aus, um den Frontend-Entwicklungsserver zu starten.
+
+## Benötigte Abhängigkeiten mit Versionsnummer:
+
+### Frontend-Technologien und deren Installation:
+
+- @emotion/react (Version 11.10.8)
+- @emotion/styled (Version 11.10.8)
+  - Installation: `npm install @emotion/react@11.10.8 @emotion/styled@11.10.8`
+
+- @mui/icons-material (Version 5.11.16)
+- @mui/material (Version 5.12.2)
+  - Installation: `npm install @mui/icons-material@5.11.16 @mui/material@5.12.2`
+
+- @reduxjs/toolkit (Version 1.9.5)
+  - Installation: `npm install @reduxjs/toolkit@1.9.5`
+
+- @testing-library/jest-dom (Version 5.16.5)
+- @testing-library/react (Version 13.4.0)
+- @testing-library/user-event (Version 13.5.0)
+  - Installation: `npm install @testing-library/jest-dom@5.16.5 @testing-library/react@13.4.0 @testing-library/user-event@13.5.0`
+
+- jwt-decode (Version 3.1.2)
+  - Installation: `npm install jwt-decode@3.1.2`
+
+- react (Version 18.2.0)
+- react-dom (Version 18.2.0)
+- react-redux (Version 8.0.5)
+- react-router-dom (Version 6.10.0)
+  - Installation: `npm install react@18.2.0 react-dom@18.2.0 react-redux@8.0.5 react-router-dom@6.10.0`
+
+- react-beautiful-dnd (Version 13.1.1)
+  - Installation: `npm install react-beautiful-dnd@13.1.1`
+
+- react-scripts (Version 5.0.1)
+  - Installation: `npm install react-scripts@5.0.1`
+
+- react-toastify (Version 9.1.2)
+  - Installation: `npm install react-toastify@9.1.2`
+
+- web-vitals (Version 2.1.4)
+  - Installation: `npm install web-vitals@2.1.4`
+
+
+### Backend-Technologien und deren Installation:
+
+- bcryptjs (Version 2.4.3)
+  - Installation: `npm install bcryptjs@2.4.3`
+
+- body-parser (Version 1.20.2)
+  - Installation: `npm install body-parser@1.20.2`
+
+- config (Version 3.3.9)
+  - Installation: `npm install config@3.3.9`
+
+- cors (Version 2.8.5)
+  - Installation: `npm install cors@2.8.5`
+
+- express (Version 4.18.2)
+  - Installation: `npm install express@4.18.2`
+
+- jsonwebtoken (Version 9.0.0)
+  - Installation: `npm install jsonwebtoken@9.0.0`
+
+- mongoose (Version 7.0.4)
+  - Installation: `npm install mongoose@7.0.4`
+
+- nodemon (Version 2.0.22)
+  - Installation (Dev-Abhängigkeit): `npm install nodemon@2.0.22`
+
+
+Um die erforderlichen Frontend-Technologien zu installieren, führe die angegebenen Installationsschritte für jede Abhängigkeit aus. Verwende den Befehl `npm install <Paketname>@<Versionsnummer>` oder fasse mehrere Pakete zusammen, wie oben gezeigt.
+
 
 Nachdem du diese Schritte befolgt hast, sollte das Trivia-Spielprojekt lokal auf deiner Entwicklungsumgebung laufen.
 
