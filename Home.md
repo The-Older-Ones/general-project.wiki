@@ -2,7 +2,7 @@
 
 Hier ist eine Übersicht aller verfügbaren Pages:
 
-- [Page 1](Enticklerdokumentation-(WIP).md)
+- [Page 1](Enticklerdokumentation-(WIP))
 - [Page 2](Page2.md)
 - [Page 3](Page3.md)
 - [Page 4](Page4.md)
