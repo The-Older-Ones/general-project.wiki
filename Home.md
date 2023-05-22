@@ -3,7 +3,7 @@
 Hier ist eine Übersicht aller verfügbaren Pages:
 
 - [Entwicklerdokumentation](Enticklerdokumentation-(WIP))
-- [Page 2](Page2.md)
+- [Notes-Kick-Off-Sprint-27.04.](Notes-Kick-Off-Sprint-27.04.)
 - [Page 3](Page3.md)
 - [Page 4](Page4.md)
 - [Page 5](Page5.md)
