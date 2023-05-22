@@ -84,9 +84,11 @@ Die Verwendung des MERN-Stacks ermöglicht eine effiziente Entwicklung von skali
 Um das Triviosa-Spielprojekt zu entwickeln und auszuführen, sind folgende Komponenten und Technologien erforderlich:
 
 - Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Sie können die neueste stabile Version von der offiziellen [Node.js-Website](https://nodejs.org/) herunterladen und installieren.
-    - Falls es zu Versionproblemen kommen sollte, schauen Sie sich bitte die Sektion [Benötigte Abhängigkeiten mit Versionsnummer](#benötigte-abhängikeiten) an.
 
+#TODO WEITERE SCHRITTE ZUR INSTALLATION VON MONGODB ERFORDERLICH
 - MongoDB: Installieren Sie MongoDB auf Ihrem System, um die Datenbank für das Trivia-Spiel zu verwenden. Sie können MongoDB Community Edition von der offiziellen [MongoDB-Website](https://www.mongodb.com/) herunterladen und den Installationsanweisungen für Ihr Betriebssystem folgen.
+
+Falls es zu Versionproblemen kommen sollte, schauen Sie sich bitte die Sektion "Benötigte Abhängigkeiten mit Versionsnummer" an.
 
 ### Installation und Konfiguration der Entwicklungsumgebung
 
@@ -95,14 +97,15 @@ Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für d
 1. Klone oder lade das Projekt herunter:
    - Öffne ein Terminal oder eine Befehlszeile.
    - Navigiere zum Zielverzeichnis, in dem du das Projekt speichern möchtest.
-   - Verwende den Befehl `git clone <Repository-URL>`, um das Projekt von deinem Git-Repository zu klonen.
+   - Verwende den Befehl `git clone <Repository-URL>`, um das Projekt zu klonen.
+    - Hier muss darauf geachtet werden, jeweils das Repository fürs Frontend ("frontend-project") und fürs Backend ("backend-projet") zu klonen.
    - Falls du das Projekt heruntergeladen hast, entpacke das heruntergeladene Archiv in das Zielverzeichnis.
 
 2. Installiere Abhängigkeiten:
-   - Navigiere im Terminal oder in der Befehlszeile zum Stammverzeichnis des Projekts.
+   - Navigiere im Terminal oder in der Befehlszeile jeweils zum Verzeichnis des Backends und des Frontends.
    - Führe den Befehl `npm install` aus, um die erforderlichen Abhängigkeiten für das Backend und das Frontend zu installieren.
 
-3. Konfiguration der Umgebungsvariablen:
+3. Konfiguration der Umgebungsvariablen (DIESE SEKTION KANN VORERST ÜBERSPRUNGEN WERDERN):
    - Im Projektverzeichnis befindet sich eine `.env.example`-Datei.
    - Erstelle eine Kopie dieser Datei und benenne sie in `.env` um.
    - Passe die Werte in der `.env`-Datei an deine Entwicklungsumgebung an, z. B. die MongoDB-Verbindungsinformationen oder andere Konfigurationsoptionen.
@@ -112,7 +115,7 @@ Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für d
    - Navigiere in einem Terminalfenster zum `backend`-Verzeichnis und führe den Befehl `npm start` aus, um den Backend-Server zu starten.
    - Navigiere im anderen Terminalfenster zum `frontend`-Verzeichnis und führe den Befehl `npm start` aus, um den Frontend-Entwicklungsserver zu starten.
 
-## Benötigte Abhängigkeiten mit Versionsnummer: <a name="benötigte-abhängigkeiten"></a>
+## Benötigte Abhängigkeiten mit Versionsnummer:
 
 ### Frontend-Technologien und deren Installation:
 
@@ -181,7 +184,7 @@ Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für d
   - Installation (Dev-Abhängigkeit): `npm install nodemon@2.0.22`
 
 
-Um die erforderlichen Frontend-Technologien zu installieren, führe die angegebenen Installationsschritte für jede Abhängigkeit aus. Verwende den Befehl `npm install <Paketname>@<Versionsnummer>` oder fasse mehrere Pakete zusammen, wie oben gezeigt.
+Um die erforderlichen Frontend und Backend-Technologien zu installieren, führe die angegebenen Installationsschritte für jede Abhängigkeit aus. Verwende den Befehl `npm install <Paketname>@<Versionsnummer>` oder fasse mehrere Pakete zusammen, wie oben gezeigt.
 
 
 Nachdem du diese Schritte befolgt hast, sollte das Trivia-Spielprojekt lokal auf deiner Entwicklungsumgebung laufen.
@@ -194,22 +197,24 @@ Nachdem du diese Schritte befolgt hast, sollte das Trivia-Spielprojekt lokal auf
 Das Frontend des Trivia-Spielprojekts basiert auf der React.js-Bibliothek und folgt einer komponentenbasierten Architektur. Hier ist eine Übersicht über die wichtigsten Ordner und Dateien in der Frontend-Codebasis:
 
 - `src/components`: Dieser Ordner enthält wiederverwendbare Komponenten, die in verschiedenen Teilen der Anwendung verwendet werden können.
-- `src/pages`: Hier befinden sich die Hauptseitenkomponenten, die für verschiedene Ansichten der Anwendung verantwortlich sind.
+    - Jede Komponente ist wie folgt aufgebaut: `src/components/<pageComponent>/<componentFiles.js>`
+    - Wenn es nötig ist weitere Unterordner in einer Komponente zu erstllen, geschieht das wie folgt: `src/components/<pageComponent>/<additionalComponent>/<componentFiles.js>`
+    - Jeder Komonenten Ordner (`src/components/<pageComponent>`) repräsentiert eine Page.
 - `src/store`: Enthält die Redux-Store-Konfiguration und -Definitionen für das State-Management.
-- `src/utils`: Dieser Ordner enthält Hilfsfunktionen, Dienstprogramme oder benutzerdefinierte Hooks, die in der Anwendung verwendet werden.
+    - `src/store/slices`: Enthält die jeweiligen Slices, die für das State-Management der einzelnen Komponenten erforderlich sind.
+- `src/theme`: Dieser Ordner enthält die Konfiguration für MaterialUI.
 
 ### Beschreibung der Ordnerstruktur und der Hauptkomponenten
 
 Die Ordnerstruktur des Frontend-Codes ist so organisiert, dass sie eine klare Trennung der Verantwortlichkeiten ermöglicht. Hier ist eine Beschreibung einiger Hauptordner und ihrer Funktionen:
 
-- `components`: Enthält wiederverwendbare Komponenten wie Button, Input, Card, usw., die in der Anwendung verwendet werden können.
-- `pages`: Hier befinden sich die Hauptseitenkomponenten wie Home, Game, Leaderboard, usw., die die verschiedenen Ansichten der Anwendung repräsentieren.
-- `store`: Enthält die Redux-Konfiguration, Actions, Reducers und Selektoren für das State-Management in der Anwendung.
-- `utils`: Dieser Ordner enthält Hilfsfunktionen, Dienstprogramme oder benutzerdefinierte Hooks, die von verschiedenen Teilen der Anwendung genutzt werden können.
+- `components`: Enthält Unterordner welche nach Pages geordnet sind.
+- `components/<pageComponent>`: Hier befinden sich die wiederverwendbaren Komponenten wie Cards, Modal etc. die die verschiedenen Ansichten der Anwendung repräsentieren.
+- `store`: Enthält die Redux-Konfiguration, Actions, Reducers und Selektoren (in Form von Slices) für das State-Management in der Anwendung.
 
 ### Verwendete Bibliotheken und Frameworks
 
-Das Frontend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Frameworks, um eine effiziente Entwicklung und ein ansprechendes Design zu ermöglichen. Hier sind einige der wichtigsten Bibliotheken und Frameworks:
+Das Frontend des Triviosa-Spielprojekts verwendet verschiedene Bibliotheken und Frameworks, um eine effiziente Entwicklung und ein ansprechendes Design zu ermöglichen. Hier sind einige der wichtigsten Bibliotheken und Frameworks:
 
 - React.js: Eine JavaScript-Bibliothek zur Entwicklung von Benutzeroberflächen.
 - Material UI: Ein UI-Komponenten-Framework, das vorgefertigte Komponenten und ein ansprechendes Design bietet.
@@ -219,25 +224,14 @@ Das Frontend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fr
 
 Die Anwendung verwendet Redux Toolkit für das State-Management. Der zentrale Redux-Store enthält den globalen Anwendungsstatus, der von verschiedenen Komponenten gelesen und aktualisiert werden kann. Redux Actions werden verwendet, um Änderungen im Store auszulösen, während die Reducers die Aktionen behandeln und den aktualisierten Zustand zurückgeben. Selektoren werden verwendet, um bestimmte Teile des Zustands abzurufen und an die Komponenten weiterzugeben, die sie benötigen.
 
-### Dokumentation von benutzerdefinierten Hooks, Komponenten oder Dienstprogrammen
-
-Wenn im Projekt benutzerdefinierte Hooks, Komponenten oder Dienstprogramme erstellt wurden, ist es wichtig, sie zu dokumentieren. Beschreibe ihre Funktionen, Verwendungszwecke und mögliche Parameter. Biete Codebeispiele und erkläre, wie sie in der Anwendung verwendet werden können.
-
-### Anleitungen zum Entwickeln, Testen und Bereitstellen des Frontends
-
-Gib Anleitungen und Best Practices zum Entwickeln, Testen und Bereitstellen des Frontends. Erläutere die Verwendung von Entwicklungstools, das Testen von Komponenten oder Funktionen und die empfohlene Vorgehensweise bei der Bereitstellung der Anwendung in einer Produktionsumgebung.
-
-Passe diese Informationen an dein Trivia-Spielprojekt an und füge weitere Details hinzu, die für das Verständnis und die Weiterentwicklung des Frontends relevant sind.
-
-
 # 4. Backend-Dokumentation <a name="backend-dokumentation"></a>
 
 ### Architekturübersicht des Backend-Codes
 
-Das Backend des Trivia-Spielprojekts basiert auf dem Node.js-Framework und verwendet Express.js als Webframework. Hier ist eine Übersicht über die wichtigsten Ordner und Dateien in der Backend-Codebasis:
-
-- `app.js`: Die Hauptdatei, die den Express-Server initialisiert und konfiguriert.
-- `routes`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
+Das Backend des Triviosa-Spielprojekts basiert auf dem Node.js-Framework und verwendet Express.js als Webframework. Hier ist eine Übersicht über die wichtigsten Ordner und Dateien in der Backend-Codebasis:
+# TODO ANFANG:
+- `server.js`: Die Hauptdatei, die den Express-Server initialisiert und konfiguriert.
+- `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
 - `controllers`: Enthält die Controller-Funktionen, die die Logik für die verschiedenen API-Endpunkte implementieren.
 - `models`: Hier befinden sich die Datenbankmodelle, die mit der MongoDB-Datenbank interagieren.
 
@@ -265,20 +259,15 @@ Beschreibe die verschiedenen API-Endpunkte, die in der Anwendung verfügbar sind
 
 Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
 
-### Anleitungen zum Entwickeln, Testen und Bereitstellen des Backends
-
-Gib Anleitungen und Best Practices für die Entwicklung, das Testen und die Bereitstellung des Backends. Erläutere die Verwendung von Entwicklungswerkzeugen, das Testen von API-Endpunkten oder Funktionen und die empfohlene Vorgehensweise bei der Bereitstellung des Backends in einer Produktionsumgebung.
-
-Passe diese Informationen an dein Trivia-Spielprojekt an und füge weitere Details hinzu, die für das Verständnis und die Weiterentwicklung des Backends relevant sind.
-
+# TODO ENDE
 
 # 5. Websockets (Socket.io) <a name="websockets"></a>
 
 ### Erklärung der Integration von Websockets mit Socket.io
 
-Socket.io ist eine Bibliothek, die Echtzeitkommunikation über Websockets ermöglicht. Es bietet eine einfache Möglichkeit, bidirektionale Verbindungen zwischen Client und Server herzustellen. Die Integration von Socket.io in das Trivia-Spielprojekt ermöglicht eine Echtzeitkommunikation für Funktionen wie Live-Updates, Benachrichtigungen oder Chat-Funktionen.
+Socket.io ist eine Bibliothek, die Echtzeitkommunikation über Websockets ermöglicht. Es bietet eine einfache Möglichkeit, bidirektionale Verbindungen zwischen Client und Server herzustellen. Die Integration von Socket.io in das Triviosa-Spielprojekt ermöglicht eine Echtzeitkommunikation für Funktionen wie Live-Updates, Benachrichtigungen oder Chat-Funktionen.
 
-### Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
+### TODO: Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
 
 Im Trivia-Spielprojekt werden verschiedene Ereignisse (Events) über Websockets mit Socket.io implementiert. Hier sind einige Beispiele für implementierte Ereignisse und ihre Funktionalitäten:
 
@@ -326,7 +315,7 @@ Berücksichtige diese Hinweise bei der Entwicklung und Skalierung deiner Anwendu
 
 ### Bekannte Fehler oder Herausforderungen und ihre Lösungen
 
-Im Verlauf der Entwicklung und des Betriebs des Trivia-Spielprojekts können verschiedene Fehler oder Herausforderungen auftreten. Hier sind einige bekannte Probleme und mögliche Lösungen:
+Im Verlauf der Entwicklung und des Betriebs des Triviosa-Spielprojekts können verschiedene Fehler oder Herausforderungen auftreten. Hier sind einige bekannte Probleme und mögliche Lösungen:
 
 - Verbindungsfehler zu MongoDB: Wenn die Verbindung zur MongoDB-Datenbank fehlschlägt, überprüfe die Konfiguration und stelle sicher, dass die richtigen Verbindungsdaten verwendet werden. Prüfe auch, ob die MongoDB-Instanz korrekt gestartet ist.
 - Unerwartete Fehlermeldungen im Frontend: Wenn unerwartete Fehlermeldungen im Frontend angezeigt werden, überprüfe die Netzwerkkommunikation zwischen Frontend und Backend. Überprüfe auch die Konsolenlogs im Backend, um mögliche Fehler oder Warnungen zu identifizieren.
@@ -334,7 +323,7 @@ Im Verlauf der Entwicklung und des Betriebs des Trivia-Spielprojekts können ver
 
 ### Vorschläge zur Fehlerbehebung und Problembehandlung
 
-Bei der Fehlerbehebung und Problembehandlung im Trivia-Spielprojekt können die folgenden Ansätze hilfreich sein:
+Bei der Fehlerbehebung und Problembehandlung im Triviosa-Spielprojekt können die folgenden Ansätze hilfreich sein:
 
 - Gründliches Testen: Implementiere umfassende Tests, sowohl im Frontend als auch im Backend, um mögliche Fehlerquellen frühzeitig zu identifizieren. Nutze Testframeworks und automatisierte Testtools, um die Stabilität und Funktionalität der Anwendung sicherzustellen.
 - Logging und Fehlerprotokollierung: Implementiere eine gründliche Protokollierung in der Anwendung, um Fehler und unerwartete Ereignisse zu erfassen. Verwende Log-Dateien, um Fehler zu analysieren und Informationen zur Fehlerbehebung zu erhalten.
@@ -364,24 +353,3 @@ Diese Ressourcen bieten umfangreiche Informationen, Tutorials und Beispiele für
 
 Es ist wichtig, die Dokumentation der verwendeten Tools und Bibliotheken zu lesen und auf dem neuesten Stand zu halten, da diese kontinuierlich aktualisiert werden und neue Funktionen oder Verbesserungen enthalten können.
 
-# 8. Beitragende und Kontaktdetails <a name="beitragende-und-kontaktdetails"></a>
-
-Das Trivia-Spielprojekt wurde von einem engagierten Entwicklerteam erstellt. Hier sind Informationen über das Team, ihre Rollen und Kontaktdetails:
-
-- Name: Max Mustermann
-  - Rolle: Projektmanager, Full Stack Entwickler
-  - Kontakt: [max.mustermann@example.com](mailto:max.mustermann@example.com)
-
-- Name: Anna Meier
-  - Rolle: Frontend-Entwicklerin
-  - Kontakt: [anna.meier@example.com](mailto:anna.meier@example.com)
-
-- Name: John Doe
-  - Rolle: Backend-Entwickler
-  - Kontakt: [john.doe@example.com](mailto:john.doe@example.com)
-
-Bei Fragen, Feedback oder Anfragen zur Zusammenarbeit oder zum Beitrag zum Projekt kannst du dich gerne an das oben genannte Team wenden. Sie stehen zur Verfügung, um Unterstützung zu bieten und weitere Informationen zu liefern.
-
-Wenn du zum Projekt beitragen möchtest, kannst du den Code auf unserem öffentlichen Git-Repository finden. Wir freuen uns über Beiträge und Pull Requests von der Community. Folge den gängigen Richtlinien für Pull Requests und stelle sicher, dass du eventuelle Anweisungen zur Beitragserstellung in der Repository-Dokumentation beachtest.
-
-Wir schätzen die Unterstützung der Community und freuen uns über jegliche Art von Beitrag oder Feedback, um das Trivia-Spielprojekt weiter zu verbessern und zu erweitern.
