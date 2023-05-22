@@ -4,8 +4,7 @@ Hier ist eine Übersicht aller verfügbaren Pages:
 
 - [Entwicklerdokumentation](Enticklerdokumentation-(WIP))
 - [Notes-Kick-Off-Sprint-27.04.](Notes-Kick-Off-Sprint-27.04.)
-- [Page 3](Page3.md)
-- [Page 4](Page4.md)
-- [Page 5](Page5.md)
+- [Notes-Sprint-04.05.](Notes-Sprint-04.05.)
+- [Notes-Sprint-12.05.](Notes-Sprint-12.05.)
 
 Wähle eine Page aus, um weitere Informationen zu erhalten.
