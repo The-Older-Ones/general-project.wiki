@@ -229,19 +229,23 @@ Die Anwendung verwendet Redux Toolkit für das State-Management. Der zentrale Re
 ### Architekturübersicht des Backend-Codes
 
 Das Backend des Triviosa-Spielprojekts basiert auf dem Node.js-Framework und verwendet Express.js als Webframework. Hier ist eine Übersicht über die wichtigsten Ordner und Dateien in der Backend-Codebasis:
-# TODO ANFANG:
 - `server.js`: Die Hauptdatei, die den Express-Server initialisiert und konfiguriert.
 - `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
-- `controllers`: Enthält die Controller-Funktionen, die die Logik für die verschiedenen API-Endpunkte implementieren.
-- `models`: Hier befinden sich die Datenbankmodelle, die mit der MongoDB-Datenbank interagieren.
+
+Zudem befinden sich unter dem `endpoints` Ordner, jeweils noch Unterordner, welche nach Entitäten aufgeteilt sind. In jedem Entitätsordner wie z.B. `user` befinden sich dann die Controller, Modelle und Routen zu dieser Entität.
 
 ### Beschreibung der Ordnerstruktur und der Hauptkomponenten
 
 Die Ordnerstruktur des Backends ist so organisiert, dass eine klare Trennung der Verantwortlichkeiten ermöglicht wird. Hier ist eine Beschreibung einiger Hauptordner und ihrer Funktionen:
 
-- `routes`: Enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
-- `controllers`: Hier werden die Controller-Funktionen implementiert, die die Logik für die API-Endpunkte enthalten.
-- `models`: Enthält die Datenbankmodelle, die das Schema und die Interaktion mit der MongoDB-Datenbank definieren.
+- `certificates`: Enthält die Zertifikate für HTTPS.
+- `config`: Hier werden die Controller-Funktionen implementiert, die die Logik für die API-Endpunkte enthalten.
+- `database`: Enthält die db.js für die Implementierung der MongoDB Datenbank.
+- `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
+- `endpoints/authentication`: Dieser Ordner enthält die Controller und Routen für die Registrierung.
+- `endpoints/tests`: Dieser Ordner enthält die Tests für die Authentifizierung und Registrierung.
+- `endpoints/user`: Dieser Ordner enthält die Controller, Routen und Modelle für den User.
+- `endpoints/utils`: Dieser Ordner enthält Hilfsfunktionen für die Registrierung.
 
 ### Verwendete Bibliotheken und Frameworks
 
@@ -253,13 +257,14 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 
 ### Dokumentation der API-Endpunkte
 
+# TODO
 Beschreibe die verschiedenen API-Endpunkte, die in der Anwendung verfügbar sind. Erläutere ihre Funktionen, die erwarteten Parameter, mögliche Antwortcodes und -formate. Verwende klare Beispiele und beschreibe den erwarteten Datenfluss zwischen Client und Server.
 
 ### Erläuterung der Datenbankmodelle und ihrer Beziehungen
 
+# TODO
 Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
 
-# TODO ENDE
 
 # 5. Websockets (Socket.io) <a name="websockets"></a>
 
