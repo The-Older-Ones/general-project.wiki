@@ -29,3 +29,6 @@
 * Überlegung, was passiert wenn jemand der das Spiel verlässt wieder beitritt
 * Frontend: Anbindung zur Lobby + Spielentwicklung
 * Backend: Spieltentwicklung
+
+### Zeichnung zur Datenbank
+![Sprint01 06](https://github.com/The-Older-Ones/general-project/assets/130102973/3a545397-33d9-4e34-bd95-656fcb536cbc)
