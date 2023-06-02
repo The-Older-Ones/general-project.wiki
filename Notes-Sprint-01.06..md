@@ -25,8 +25,7 @@
 
 ## Ziele für nächste Woche
 * Best Case: komplettfunktionsfähige App mit Design
-* Überlegung ob die Datenbank so bleibt
-** Was passiert wenn mehrere verschiedene User die selbe Category erstellen
+* Überlegung ob die Datenbank so bleibt (Was passiert wenn mehrere verschiedene User die selbe Category erstellen)
 * Überlegung, was passiert wenn jemand der das Spiel verlässt wieder beitritt
 * Frontend: Anbindung zur Lobby + Spielentwicklung
 * Backend: Spieltentwicklung
