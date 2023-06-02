@@ -9,13 +9,13 @@
 * Datenbank mit Services
 * Category aussortiert aus performance technischen Gründen
 * Tests für leere Lobby und Host weitergabe
-* Backend unf Frontend Verknüpfung via StarUML Chart
+* Backend und Frontend Verknüpfung via StarUML Chart
 
 ## Playtest
 * Router ist von Marcus Schumann organisiert
 * Prototyp Testplan und Survey vorgestellt
 ### Testplan
-* 2 verschiedene Tests (Registrierter Nutzer und unregisttrierter Nutzer)
+* 2 verschiedene Tests (Registrierter Nutzer und unregistrierter Nutzer)
 * ca. 10 Min
 
 ### Survey
