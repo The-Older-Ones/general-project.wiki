@@ -83,7 +83,7 @@ Die Verwendung des MERN-Stacks ermöglicht eine effiziente Entwicklung von skali
 
 Um das Triviosa-Spielprojekt zu entwickeln und auszuführen, sind folgende Komponenten und Technologien erforderlich:
 
-- Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Sie können die neueste stabile Version von der offiziellen [Node.js-Website](https://nodejs.org/) herunterladen und installieren.
+- Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Für Entwicklungszwecke wird Version 16 verwendet
 
 #TODO WEITERE SCHRITTE ZUR INSTALLATION VON MONGODB ERFORDERLICH
 - MongoDB: Installieren Sie MongoDB auf Ihrem System, um die Datenbank für das Trivia-Spiel zu verwenden. Sie können MongoDB Community Edition von der offiziellen [MongoDB-Website](https://www.mongodb.com/) herunterladen und den Installationsanweisungen für Ihr Betriebssystem folgen.
