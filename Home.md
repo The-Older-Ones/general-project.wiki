@@ -7,5 +7,6 @@ Hier ist eine Übersicht aller verfügbaren Pages:
 - [Notes-Sprint-04.05.](Notes-Sprint-04.05.)
 - [Notes-Sprint-12.05.](Notes-Sprint-12.05.)
 - [Notes-Sprint-25.05.](Notes-Sprint-25.05.)
+- [Notes-Sprint-01.06.](Notes-Sprint-01.06.)
 
 Wähle eine Page aus, um weitere Informationen zu erhalten.
