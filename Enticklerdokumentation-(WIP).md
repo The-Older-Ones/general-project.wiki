@@ -25,6 +25,7 @@
    - Dokumentation der API-Endpunkte, ihrer Funktionen und erwarteten Parameter
    - Erläuterung der Datenbankmodelle und ihrer Beziehungen
    - Anleitungen zum Entwickeln, Testen und Bereitstellen des Backends
+   - Fett Events
 
 5. [Websockets (Socket.io)](#websockets-socketio)
    - Erklärung der Integration von Websockets mit Socket.io
