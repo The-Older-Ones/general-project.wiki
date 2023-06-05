@@ -181,6 +181,24 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 - Express.js: Ein schnelles und flexibles Webframework für Node.js, das den Aufbau von APIs und die Behandlung von Routen vereinfacht.
 - MongoDB: Eine dokumentenorientierte NoSQL-Datenbank, die für die Speicherung von Spielinformationen und Benutzerdaten verwendet wird.
 
+### Backendseitige - FETT Events
+
+Wenn der Client sich mit dem Server verbindet startet on.("connect").
+emit("connected", {message: "Connected successfully"}) sendet ein Ereignis mit dem Namen 'connected' an alle Zuhörer. Wenn die Verbindung erfolgreich hergestellt wird das Objekt 'Connected successfully' dem beigetretenen Spieler angezeigt. (message === Meldungen an den Spieler)
+
+Wenn ein Spiel erstellt wird, startet die asynchrone Funktion on.("createGame"). Dieses Ereignis erwartet zwei Parameter: "playerName" als String und "token" als String.
+Nachdem dieses Ereignis ausgelöst wird, wird ein neues Ereignis mit emit("gameCreated") ausgelöst. "gameCreated" sendet folgende Informationen an alle Zuhörer:
+* "gameId": String, repräsentiert den Lobby-Code für das erstellte Spiel
+* "socketId": String, ist die Id des Spielers, der das Spiel erstellt hat
+* "hostName": String, der Name des Hosts der das Spiel erstellt hat
+* "Settings": Objekt, enthält die folgenden Spieleinsteillungen: "list": Array, Liste der Kategorien, "playerNumber": Number, Anzahl der Spieler die teilnehmenm, "rounds": Number, Anzahl der Spielrunden
+
+Außerdem gibt es ein Ereignis mit dem Namen "error". Welcher sendet ein Objekt mit zwei Eigenschaften: ein "message" als String was an die Spieler im Frontend gesendet wird
+"type" als String dieser kann etnweder als "critical" Error oder als "warning" Error sein.
+ 
+
+
+
 ### Dokumentation der API-Endpunkte
 
 # TODO
