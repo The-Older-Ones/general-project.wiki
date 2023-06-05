@@ -181,24 +181,6 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 - Express.js: Ein schnelles und flexibles Webframework für Node.js, das den Aufbau von APIs und die Behandlung von Routen vereinfacht.
 - MongoDB: Eine dokumentenorientierte NoSQL-Datenbank, die für die Speicherung von Spielinformationen und Benutzerdaten verwendet wird.
 
-### Backendseitige - FETT Events
-
-Wenn der Client sich mit dem Server verbindet startet on.("connect").
-emit("connected", {message: "Connected successfully"}) sendet ein Ereignis mit dem Namen 'connected' an alle Zuhörer. Wenn die Verbindung erfolgreich hergestellt wird das Objekt 'Connected successfully' dem beigetretenen Spieler angezeigt. (message === Meldungen an den Spieler)
-
-Wenn ein Spiel erstellt wird, startet die asynchrone Funktion on.("createGame"). Dieses Ereignis erwartet zwei Parameter: "playerName" als String und "token" als String.
-Nachdem dieses Ereignis ausgelöst wird, wird ein neues Ereignis mit emit("gameCreated") ausgelöst. "gameCreated" sendet folgende Informationen an alle Zuhörer:
-* "gameId": String, repräsentiert den Lobby-Code für das erstellte Spiel
-* "socketId": String, ist die Id des Spielers, der das Spiel erstellt hat
-* "hostName": String, der Name des Hosts der das Spiel erstellt hat
-* "Settings": Objekt, enthält die folgenden Spieleinsteillungen: "list": Array, Liste der Kategorien, "playerNumber": Number, Anzahl der Spieler die teilnehmenm, "rounds": Number, Anzahl der Spielrunden
-
-Außerdem gibt es ein Ereignis mit dem Namen "error". Welcher sendet ein Objekt mit zwei Eigenschaften: ein "message" als String was an die Spieler im Frontend gesendet wird
-"type" als String dieser kann etnweder als "critical" Error oder als "warning" Error sein.
- 
-
-
-
 ### Dokumentation der API-Endpunkte
 
 # TODO
@@ -216,16 +198,25 @@ Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkl
 
 Socket.io ist eine Bibliothek, die Echtzeitkommunikation über Websockets ermöglicht. Es bietet eine einfache Möglichkeit, bidirektionale Verbindungen zwischen Client und Server herzustellen. Die Integration von Socket.io in das Triviosa-Spielprojekt ermöglicht eine Echtzeitkommunikation für Funktionen wie Live-Updates, Benachrichtigungen oder Chat-Funktionen.
 
+### Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
+- `connected`: Wenn die Verbindung von einem Client mit einem Server erfolgreich hergestellt wurde, wird die message 'Connected successfully' an den Client weitergegeben.
+- `gameCreated`: Dieses Ereignis wird nach dem 'createGame' Ereignis aus dem Frontend ausgelöst. Alle Zuhörer erhalten folgende Informationen: 'gameId' mit dem Lobbycode, 'socketId' mit der Id des spielers der das Spiel erstellt hat, 'hostName' der Name des Hosts und 'settings' der die Liste der Kategorien, Spieleranzahl und die Rundenanzahl enthält.
+-`error`: Dieses Ereignis wird ei einem Fehler ausgelöst. Es gibt den 'warning'-Error, der nur eine Warnung mit ienem Fehler anzeigt und den 'critical'-Error, der die App zum stoppen bringt.
+-`playerLeft`: Dieses Ereignis wird einen Broadcast an alle Spieler mit der 'playerId' des verlassenen Spielers.
+-`joinedLobby`: Dieses Ereignis wird nach 'joinLobby' aus dem Frontend aufgerufen. Es übermittelt die 'GameId' des Spielers der beigetreten ist. die 'socketId', und die 'settings'.
+-`playerJoined`: Dieses Ereignis schickt als Broadcast die 'playerId' des beigetretenen Spielers an alle Spieler in der Lobby.
+
+
 ### TODO: Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
 
 Im Trivia-Spielprojekt werden verschiedene Ereignisse (Events) über Websockets mit Socket.io implementiert. Hier sind einige Beispiele für implementierte Ereignisse und ihre Funktionalitäten:
 
+- `connect`: Dieses Ereignis wird ausgelöst, wenn ein Client sich mit dem Server verbinden möchte.
 - `joinGame`: Dieses Ereignis wird ausgelöst, wenn ein Benutzer einem Spiel beitreten möchte. Es ermöglicht die Verbindung des Benutzers mit dem Spielraum und die Zuweisung einer eindeutigen Spiel- oder Benutzer-ID.
 - `startGame`: Dieses Ereignis wird ausgelöst, um das Spiel zu starten, nachdem alle Spieler bereit sind. Es sendet das Spielstartsignal an alle verbundenen Spieler.
 - `submitAnswer`: Dieses Ereignis wird ausgelöst, wenn ein Spieler seine Antwort auf eine gestellte Frage einreicht. Es übermittelt die Antwort an den Server zur Auswertung.
 - `updateScore`: Dieses Ereignis wird ausgelöst, um die Punktzahl eines Spielers zu aktualisieren und an alle verbundenen Spieler zu übertragen.
 - `endGame`: Dieses Ereignis wird ausgelöst, um das Spiel zu beenden und die Ergebnisse anzuzeigen.
-
 Diese sind nur einige Beispiele für Ereignisse, die in der Anwendung implementiert werden können. Passe sie entsprechend deinen Anforderungen an.
 
 ### Anleitungen zur Verwendung von Websockets im Frontend und Backend
