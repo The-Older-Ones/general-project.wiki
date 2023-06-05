@@ -199,12 +199,17 @@ Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkl
 Socket.io ist eine Bibliothek, die Echtzeitkommunikation über Websockets ermöglicht. Es bietet eine einfache Möglichkeit, bidirektionale Verbindungen zwischen Client und Server herzustellen. Die Integration von Socket.io in das Triviosa-Spielprojekt ermöglicht eine Echtzeitkommunikation für Funktionen wie Live-Updates, Benachrichtigungen oder Chat-Funktionen.
 
 ### Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
-* `connected`: Wenn die Verbindung von einem Client mit einem Server erfolgreich hergestellt wurde, wird die message 'Connected successfully' an den Client weitergegeben.
-* `gameCreated`: Dieses Ereignis wird nach dem 'createGame' Ereignis aus dem Frontend ausgelöst. Alle Zuhörer erhalten folgende Informationen: 'gameId' mit dem Lobbycode, 'socketId' mit der Id des spielers der das Spiel erstellt hat, 'hostName' der Name des Hosts und 'settings' der die Liste der Kategorien, Spieleranzahl und die Rundenanzahl enthält.
-* `error`: Dieses Ereignis wird ei einem Fehler ausgelöst. Es gibt den 'warning'-Error, der nur eine Warnung mit ienem Fehler anzeigt und den 'critical'-Error, der die App zum stoppen bringt.
-* `playerLeft`: Dieses Ereignis wird einen Broadcast an alle Spieler mit der 'playerId' des verlassenen Spielers.
-* `joinedLobby`: Dieses Ereignis wird nach 'joinLobby' aus dem Frontend aufgerufen. Es übermittelt die 'GameId' des Spielers der beigetreten ist. die 'socketId', und die 'settings'.
-* `playerJoined`: Dieses Ereignis schickt als Broadcast die 'playerId' des beigetretenen Spielers an alle Spieler in der Lobby.
+* `connected`: Wenn die Verbindung von einem Client mit einem Server erfolgreich hergestellt wurde, wird die message 'Connected successfully' an den Client weitergegeben. Dieses Ereignis findet nach dem Frontend 'commit' Ereignis statt.
+* `gameCreated`: Dieses Ereignis wird nach dem 'createGame' Ereignis aus dem Frontend ausgelöst. Alle Zuhörer erhalten folgende Informationen: 'gameId' mit dem Lobbycode, 'socketId' mit der Id des spielers der das Spiel erstellt hat, 'hostName' der Name des Hosts und 'settings' der die Liste der Kategorien, Spieleranzahl und die Rundenanzahl enthält. Dieses Ereignis findet nach dem Frontend 'createGame' Ereignis statt.
+* `error`: Dieses Ereignis wird nach einem Fehler ausgelöst. Es gibt den 'warning'-Error, der nur eine Warnung mit ienem Fehler anzeigt und den 'critical'-Error, der die App zum stoppen bringt.
+* `playerLeft`: Dieses Ereignis wird einen Broadcast an alle Spieler mit der 'playerId' des verlassenen Spielers. Das startet nach dem Frontend 'disconnect' Ereignis.
+* `joinedLobby`: Dieses Ereignis wird nach 'joinLobby' aus dem Frontend aufgerufen. Es übermittelt die 'GameId' des Spielers der beigetreten ist. die 'socketId', und die 'settings'. Dieses Event startet nach dem Frontend 'joinLobby' Ereignis.
+* `playerJoined`: Dieses Ereignis schickt als Broadcast die 'playerId' des beigetretenen Spielers an alle Spieler in der Lobby. Nach dem 'joinedLobby' Ereignis startet dieser.
+* `updatedHost`: Dieses Ereignis wird bis auf den auslösenden Spieler allen gesendet. Es wird ein neuer Host erstellt. Nach dem Frontend 'updatehost' Ereignis startet dieses Event.
+* `updatedRounds`: Dieses Ereignis startet nach dem Frontend 'setRounds' Ereignis. Es wird an alle Spieler die Rundenanzahl per Broadcast übermittelt.
+* `updatedPlayerNumber`: Dieses Ereignis startet nach dem Frontend 'setPlayerNumber' Event. Per Braodcast wird hier die Spieleranzahl weitergegeben.
+* `updatedExtension`: Dieses Ereignis findet nach dem Frontend 'setExtension' statt. Es sendet per Broadcast einen Boolean Wert, ob es eine extended Round geben soll bei einem Unendschieden.
+* `startedGame`: Dieses Ereignis passiert nach dem 'startGame' Event. Es übermittelt die Liste mit den ausgewählten Kategorien.
 
 
 ### TODO: Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
