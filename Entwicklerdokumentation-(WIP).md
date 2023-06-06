@@ -210,7 +210,13 @@ Socket.io ist eine Bibliothek, die Echtzeitkommunikation über Websockets ermög
 * `updatedPlayerNumber`: Dieses Ereignis startet nach dem Frontend 'setPlayerNumber' Event. Per Braodcast wird hier die Spieleranzahl weitergegeben.
 * `updatedExtension`: Dieses Ereignis findet nach dem Frontend 'setExtension' statt. Es sendet per Broadcast einen Boolean Wert, ob es eine extended Round geben soll bei einem Unendschieden.
 * `startedGame`: Dieses Ereignis passiert nach dem 'startGame' Event. Es übermittelt die Liste mit den ausgewählten Kategorien.
-
+* `givenQuestion`: Dieses Ereignis startet nach dem Frontend 'giveQuestion' Ereignis. Dieses Event gibt per Broadcast allen Spielern  die ausgewählte Frage mit dem Schwirigkeitsgrad, der Kategorie, und die Antworten in einer random Reihenfolge.
+* `playerAnswered`: Dieses Ereignis startet nach dem Frontend 'setAnswer' Event. Über einen Broadcast wird die PlayerId weitergegeben.
+* `resetLobby`: Dieses Ereignis resettet das Spiel wenn es zuende ist oder wenn sich nur noch ein Spieler in der Lobby befindet.
+* `gameFinished`: Dieses Ereignis wird ausgelöst wenn das Spiel zu Ende ist. Jedem Spieler wird ein Array mit den Punkten jedes spielers angezeigt.
+* `gameExtended`: dieses Ereignis tritt ein, wenn der 1. Platz ein gleichstand ist. Per Default wird dann eine Runde mehr gespielt.
+* `roundFinished`: Dieses Ereignis zeigt nach jeder Runde die korrekt Antwort der Frage an, wie viele Runden übrig sind und die aktualisierte Bestenliste mit den Punkten.
+* `synchronizedLobby`: Diese Ereignis wird ausgelöst, um allen Spielern die selbe Lobby anzuzeigen. Das heißt die selben Kategorien bei der Punkteauswahl und auch die selbe Frage mit den Antwortmöglichkeiten.
 
 ### TODO: Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
 
