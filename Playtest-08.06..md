@@ -15,7 +15,7 @@ Von allen Testenden gab es 13 Feedbacks
 * Tester fanden leicht durch die App durch
 * Das Design hat von schlecht bis gut Bewertungen
 * Die Ladezeiten haben eine gute Bewertung
-* Es gab stand jetzt keine Funktionen die als überflüssig gewertet wurden
+* Du Funktion sich nach dem Registrieren nochmal anzumelden kam nicht gut an
 
 ### Das wünschen sich die Tester von der App
 * Bereits absolvierte Fragen sollten markiert werden
