@@ -14,7 +14,7 @@ Von allen Testenden gab es 13 Feedbacks
 * Benutzerfreundlichkeit und die Funktionen haben eine sehr gute Bewertung
 * Tester fanden leicht durch die App durch
 * Das Design hat von schlecht bis gut Bewertungen
-* Die Ladezeiten haben eine gut Bewertung
+* Die Ladezeiten haben eine gute Bewertung
 * Es gab stand jetzt keine Funktionen die als überflüssig gewertet wurden
 
 ### Das wünschen sich die Tester von der App
