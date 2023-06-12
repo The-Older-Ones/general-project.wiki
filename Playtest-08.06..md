@@ -44,47 +44,47 @@ Von allen Testenden gab es 13 Feedbacks
 
 ### Fehlerursachen und Lösungsansätze
 ---
-33x Error -> Already gave answer
+*33x Error -> Already gave answer*
 
 User haben oft versucht während des Spieles mehrmals zu antworten.
 
 Maßnahme : Dem User ein optisches Feedback seiner Antwort geben und ggf. Antwortmöglichkeiten ausgrauen.
 
 ***
-13x Debug -> methode : createUser called
+*13x Debug -> methode : createUser called*
 
-7x  Debug -> exit methode : createUser
+*7x  Debug -> exit methode : createUser*
 
-6x Error -> validation error
+*6x Error -> validation error*
 
 Aus diesen Daten können wir Schlussfolgern, dass die hälfte der User ein zu kurzes Passwort zum Registrieren gewählt hat.
 
 Maßnahme : Bereits im Registrierungs Modal die mind. Passwortlänge anzeigen lassen, die gewählt werden muss und ggf. eine vorab Validierung.
 
 ***
-5x Error -> Lobby is not available
+*5x Error -> Lobby is not available*
 
 User haben den Lobbycode falsch eingegeben. Gründe hierfür waren auch einmaliger verbindungsabbruch mit dem Router und vertippen der User.
 
 Maßnahme : Lobbycode auch in der Lobby sichtbar machen um User zu ermöglichen, diesen jederzeit abrufbar zu haben.
 
 ***
-5x Error -> An error occurred while checking the category Mathematics does not have enough questions for all difficulties
+*5x Error -> An error occurred while checking the category Mathematics does not have enough questions for all difficulties*
 
 User wollte die Kategorie "Mathematics" wählen und bekam beim starten des Spieles keine Rückmeldung.
 
 Maßnahme : Backend Fehler beim erstellen der Triviosa Fragen und beim nicht prüfen dieser beim Initialisieren. ggf. noch Feedback an den User bei auftretenden Fehlern.
 
 ***
-6x Info -> Authentication successful
+*6x Info -> Authentication successful*
 
-7x Debug -> exit methode : createUser
+*7x Debug -> exit methode : createUser*
 
-9x Debug -> methode : authenticate called
+*9x Debug -> methode : authenticate called*
 
-2x Error -> Authentication failed
+*2x Error -> Authentication failed*
 
-3x Error -> Error creating token
+*3x Error -> Error creating token*
 
 Ca 12 Testern (+-) haben das Spiel getestet. Von den 6 Spielern, die die Rolle des Hostes hatten, hat eine Person 2 Accounts angelegt da diese die Zugangsdaten vergessen hat.
 
