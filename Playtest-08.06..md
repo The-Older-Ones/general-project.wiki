@@ -36,19 +36,18 @@ Von allen Testenden gab es 13 Feedbacks
 ![logError3](https://github.com/The-Older-Ones/general-project/assets/130102973/ac415b9a-0f5c-4d32-b6a0-9c5c99b387a1)
 ![logError4](https://github.com/The-Older-Ones/general-project/assets/130102973/78f5b974-ff3c-49e4-8170-7e10121f6b70)
 
-13x Debug -> methode : createUser called
-7x  Debug -> exit methode : createUser
-
-6x Error -> validation error
-
-Aus diesen Daten können wir Schlussfolgern, dass die hälfte der User ein zu kurzes Passwort zum Registrieren gewählt hat.
-Maßnahme : Bereits im Registrierungs Modal die mind. Passwortlänge anzeigen lassen, die gewählt werden muss und ggf. eine vorab Validierung.
-
-***
 33x Error -> Already gave answer
 
 User haben oft versucht während des Spieles mehrmals zu antworten.
 Maßnahme : Dem User ein optisches Feedback seiner Antwort geben und ggf. Antwortmöglichkeiten ausgrauen.
+
+***
+13x Debug -> methode : createUser called
+7x  Debug -> exit methode : createUser
+6x Error -> validation error
+
+Aus diesen Daten können wir Schlussfolgern, dass die hälfte der User ein zu kurzes Passwort zum Registrieren gewählt hat.
+Maßnahme : Bereits im Registrierungs Modal die mind. Passwortlänge anzeigen lassen, die gewählt werden muss und ggf. eine vorab Validierung.
 
 ***
 5x Error -> Lobby is not available
