@@ -8,7 +8,7 @@
 ## Spiel
 * Im zufallsprinzip ist immer genau ein Spieler dran, der die Kategorie und die Frage wählt z. B. der Host wählt die Frage mit 300 Punkten in der Kategorie 'Filme'
 * Jeder spieler bekommt gleichzeitig die Frage angezeigt und auch die Antworten
-* Der Spieler der die Frage richtig beantwortet bekommt die 300 Punkte gutgeschrieben.
+* Die Spieler, die die Frage richtig beantwortet bekommt die 300 Punkte gutgeschrieben.
 * Nachdem man die Antwort angeklickt hat, gibt es keine Möglichkeit seine Antwort zu ändern.
 * Nachdem alle Spieler auf bereit geklickt haben, kommen sie zurück zur Fragenauswahl und der nächste Spieler wählt eine Frage aus
 
