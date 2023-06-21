@@ -15,7 +15,7 @@ Ziele wurden erreicht, da
 
 ## Abschlusspräsentation
 * Donnerstag 13. Juli 12:15 Uhr
-* Freitag 19. Juli 14:15 Uhr
+* Freitag 14. Juli 14:15 Uhr
 * Mittwoch 19. Juli Abgabe des Projekts (Für uns: Git und Wiki ist up to date)
 * Donnerstag 27. Juli Nachgespräch und Notenvergabe
 ### Ablauf
