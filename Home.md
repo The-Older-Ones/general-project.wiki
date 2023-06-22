@@ -11,5 +11,6 @@ Hier ist eine Übersicht aller verfügbaren Pages:
 - [Notes-Sprint-01.06.](Notes-Sprint-01.06.)
 - [Playtest-08.06.](Playtest-08.06.)
 - [Notes-Sprint-15.06.](Notes-Sprint-15.06.)
+- [Notes-Sprint-22.06.](Notes-Sprint-22.06.)
 
 Wähle eine Page aus, um weitere Informationen zu erhalten.
