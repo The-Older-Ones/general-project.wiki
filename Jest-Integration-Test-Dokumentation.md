@@ -1,7 +1,7 @@
 # Code-Dokumentation
 
 # Beschreibung
-Die vorliegenden Dokumentationen sind für die Backend Tests. Es werden verschiedene Funktionen bereitgestellt, um Benutzerdaten zu erstellen und zu authentifizieren. Der Code verwendet die Testbibliothek Jest und das Konzept des Mockings, um unit tests für die Funktionen zu schreiben.
+Die vorliegenden Dokumentationen sind für die Backend Tests. Es werden verschiedene Funktionen bereitgestellt, um Benutzerdaten zu erstellen und zu authentifizieren. Der Code verwendet die Testbibliothek Jest und das Konzept des Mockings, um Integration Tests für die Dateien zu schreiben.
 
 ## Jest
 [Jest](https://jestjs.io/) ist ein leistungsfähiges JavaScript-Testframework, das einfach zu verwenden und zu konfigurieren ist. Es bietet Funktionen wie Testausführung, asynchrone Tests, Mocking und Assertions.
