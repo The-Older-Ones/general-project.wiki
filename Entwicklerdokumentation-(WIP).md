@@ -196,14 +196,16 @@ Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkl
 ### Dokumentation der Tests
 Die Authentication und Registrierung testen wir mit HTTP-Tests. Diese werden uns dann über die VS-Code Extension 'REST Client' angezeigt.
 
-Die Unit- und Integrationstests werden mit dem Framework Jest getestet.
-* npm install jest
+Die Unit- und Integrationstests werden mit dem Framework Jest getestet. 
+- Dafür installiere zuerst jest 'npm install jest'
+Jest ist ein weit verbreitetes JavaScript-Testframework, das Entwicklern dabei hilft, automatisierte Tests für ihre Anwendungen zu schreiben und auszuführen.
 
-- Jest ist ein weit verbreitetes JavaScript-Testframework, das Entwicklern dabei hilft, automatisierte Tests für ihre Anwendungen zu schreiben und auszuführen.
+Um die Unit tests zu testen wurde die Datenbank und einige Komponenten gemockt/simuliert mit jest.fn() und mock
 - Jest.fn() ist eine Funktion in Jest, mit der eine sogenannte Mock-Funktion erstellt wird, die das Verhalten einer realen Funktion nachahmen kann, um sie in Tests zu ersetzen oder zu überwachen.
 - Das Mocking bezieht sich auf die Technik, bei der reale Abhängigkeiten in einem Test durch simulierten Code ersetzt werden, um die Ausführung des Codes zu isolieren, kontrollieren und spezifische Szenarien zu testen, ohne von externen Faktoren abhängig zu sein.
 
-- Um ein Test zu testen schreibe im Terminal npm test 'TestDateiName.test.js'
+- Um ein Test zu testen schreibe in den Terminal "npm test 'TestDateiName.test.js'"
+Man kann auch die Coverage prüfen, um zu sehen wie viel von dem Code wirklich genutzt wird.
 - Um die coverage zu testen schreibe 'npm test -- --coverage'
 
 # 5. Websockets (Socket.io) <a name="websockets"></a>
