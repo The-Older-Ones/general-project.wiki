@@ -71,6 +71,7 @@ Das Triviosa-Spielprojekt basiert auf dem MERN-Stack (MongoDB, Express.js, React
 - MongoDB: Eine dokumentenorientierte NoSQL-Datenbank zur Speicherung von Spielinformationen und Benutzerdaten.
 - Express.js: Ein schnelles und flexibles Node.js-Framework zur Entwicklung von Backend-Anwendungen.
 - Node.js: Eine JavaScript-Laufzeitumgebung, die serverseitiges JavaScript ermöglicht.
+- jest: Jest ist ein JavaScript-Testframework, das häufig für die Entwicklung von Unit-Tests und Integrationstests in JavaScript-Projekten verwendet wird.
 
 ### Websockets:
 - Socket.io: Eine Bibliothek, die Echtzeitkommunikation über Websockets ermöglicht und für die Implementierung von Chat-Funktionen oder Live-Updates verwendet wird.
