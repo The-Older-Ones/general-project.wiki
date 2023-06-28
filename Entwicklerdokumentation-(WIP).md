@@ -170,7 +170,7 @@ Die Ordnerstruktur des Backends ist so organisiert, dass eine klare Trennung der
 - `database`: Enthält die db.js für die Implementierung der MongoDB Datenbank.
 - `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
 - `endpoints/authentication`: Dieser Ordner enthält die Controller und Routen für die Registrierung.
-- `endpoints/tests`: Dieser Ordner enthält die Tests für die Authentifizierung und Registrierung.
+- `endpoints/tests`: Dieser Ordner enthält die Tests für die Authentifizierung, Registrierung und Integrationstest.
 - `endpoints/user`: Dieser Ordner enthält die Controller, Routen und Modelle für den User.
 - `endpoints/utils`: Dieser Ordner enthält Hilfsfunktionen für die Registrierung.
 
@@ -192,6 +192,12 @@ Beschreibe die verschiedenen API-Endpunkte, die in der Anwendung verfügbar sind
 # TODO
 Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
 
+### Dokumentation der Tests
+Die Authentication und Registrierung testen wir mit HTTP-Tests. Diese werden uns dann über die VS-Code Extension 'REST Client' angezeigt.
+Die Integrationstests testen wie und ob die die verschiedenen Dateien miteinander arbeiten.
+Für die Integrationstests benötigt man zu erst Jest. Mit dem Befehl 'npm install jest' wir jest installiert.
+Jest muss in der package.json in die devDependencies getan werden. Um einen Test zu starten, gibt man 'npm test' in das Terminal. In der package.json muss im Script eingetragen werden, welcher Test zu testen ist.
+Mit dem Befehl 'npm test -- --coverage' wird angezeigt wie viel Code wirklich von den getesteten Dateien genutzt wird.
 
 # 5. Websockets (Socket.io) <a name="websockets"></a>
 
