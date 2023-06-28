@@ -1,10 +1,11 @@
 # Code-Dokumentation
 
 # Beschreibung
-Die vorliegenden Dokumentationen sind für die Backend Tests. Es werden verschiedene Funktionen bereitgestellt, um Benutzerdaten zu erstellen und zu authentifizieren. Der Code verwendet die Testbibliothek Jest und das Konzept des Mockings, um Integration Tests für die Dateien zu schreiben.
+Die vorliegenden Dokumentationen sind für die Backend Tests. Es werden verschiedene Funktionen bereitgestellt, um Benutzerdaten zu erstellen und zu authentifizieren. Der Code verwendet die Testbibliothek Jest und das Konzept des Mockings, um Integration ud Unit Tests für die Dateien zu schreiben.
 
 ## Jest
 [Jest](https://jestjs.io/) ist ein leistungsfähiges JavaScript-Testframework, das einfach zu verwenden und zu konfigurieren ist. Es bietet Funktionen wie Testausführung, asynchrone Tests, Mocking und Assertions.
+npm install jest
 
 ## Mocking
 Mocking ist ein Konzept in der Softwareentwicklung, bei dem ein Stück Code durch eine simuliertes oder nachgeahmtes Objekt ersetzt wird, um bestimmte Funktionalitäten oder Verhaltensweisen zu testen.
@@ -82,6 +83,55 @@ Dieser Test stellt sicher, dass der Rückruf (`callback`) mit einem Fehler aufge
 ### Testfall 6: Rückgabe eines Fehlers, wenn `userService.authenticate` einen Fehler zurückgibt
 
 Dieser Test stellt sicher, dass der Rückruf (`callback`) mit einem Fehler aufgerufen wird, wenn `userService.authenticate` einen Fehler zurückgibt. Die `userService.authenticate`-Funktion wird gemockt, um einen Fehler bei der Authentifizierung zurückzugeben.
+
+# GameServices.test.js
+
+## Abhängigkeiten
+
+- Das Modul `GameServices` hat die folgenden Abhängigkeiten:
+  - `getCategoryList`, `getRandomQuestion`, `checkCategory` aus dem Modul `../game/GameServices`.
+  - `CategoryList` aus dem Modul `../../database/TriviaQuestions/CategoryListModel`.
+  - `Question` aus dem Modul `../../database/TriviaQuestions/QuestionModel`.
+  - `config` aus dem Modul `config`.
+
+## Testfälle
+
+### Testfall: `getCategoryList`
+
+Dieser Testfall überprüft das Verhalten der Funktion `getCategoryList`, die eine Liste der Kategorien für das Trivia-Spiel abruft.
+
+1. Der erste Test, `should retrieve the category list`, stellt sicher, dass die Funktion `getCategoryList` die erwartete Kategorieliste zurückgibt.
+   - Es ruft die Funktion `getCategoryList` auf und erwartet, dass der zurückgegebene Wert ein Array ist, das die Kategorien `['Category 1', 'Category 2']` enthält.
+2. Der zweite Test, `should throw an error if category list retrieval fails`, überprüft, ob die Funktion `getCategoryList` eine Fehlermeldung wirft, wenn das Abrufen der Kategorieliste fehlschlägt.
+   - Es simuliert, dass die Funktion `CategoryList.find` einen Fehler wirft.
+   - Der Test erwartet, dass die Funktion `getCategoryList` eine Fehlermeldung wirft, die `'Failed to retrieve category list'` enthält.
+
+### Testfall: `getRandomQuestion`
+
+Dieser Testfall validiert das Verhalten der Funktion `getRandomQuestion`, die eine zufällige Frage basierend auf der angegebenen Kategorie und Schwierigkeit abruft.
+
+1. Der erste Test, `should retrieve a random question based on category and difficulty`, überprüft, ob die Funktion `getRandomQuestion` ein Frageobjekt mit den erwarteten Eigenschaften zurückgibt.
+   - Es ruft die Funktion `getRandomQuestion` mit den Parametern `'Category 1'` und `'100'` auf.
+   - Der Test überprüft, ob die Funktion `Question.find` mit der richtigen Kategorie und Schwierigkeit aufgerufen wurde.
+   - Er erwartet, dass das zurückgegebene `question`-Objekt die angegebenen Eigenschaften und Werte hat.
+   - Es wird auch überprüft, ob das Array `question.allAnswers` drei Elemente enthält, einschließlich der richtigen Antwort.
+2. Der zweite Test, `should throw an error if question retrieval fails`, testet, ob die Funktion `getRandomQuestion` eine Fehlermeldung wirft, wenn das Abrufen der Fragen fehlschlägt.
+   - Es simuliert, dass die Funktion `Question.find` einen Fehler wirft.
+   - Der Test erwartet, dass die Funktion `getRandomQuestion` eine Fehlermeldung wirft, die `'An error occurred while retrieving the question. Failed to retrieve questions'` enthält.
+
+### Testfall: `checkCategory`
+
+Dieser Testfall behandelt die Funktion `checkCategory`, die sicherstellt, dass jede Kategorie genügend Fragen für alle Schwierigkeitsgrade im Trivia-Spiel hat.
+
+1. Der erste Test, `should throw an error if a category does not have enough questions for all difficulties`, überprüft, ob die Funktion `checkCategory` eine Fehlermeldung wirft, wenn eine Kategorie nicht genügend Fragen hat.
+   - Es ruft die Funktion `checkCategory` mit einem Array von Kategorien auf: `['Category 1', 'Category 2', 'Category 3']`.
+   - Der Test erwartet, dass die Funktion `checkCategory` eine Fehlermeldung wirft, die `'does not have enough questions for all difficulties'` enthält.
+2. Der zweite Test, `should throw an error if category check fails`, überprüft, ob die Funktion `checkCategory` eine Fehlermeldung wirft, wenn die Überprüfung der Kategorie fehlschlägt.
+   - Es simuliert, dass die Funktion `Question.aggregate` einen Fehler wirft.
+   - Der Test ruft die Funktion `checkCategory` mit einem Array von Kategorien auf: `['Category 1', 'Category 2']`.
+   - Es wird erwartet, dass die Funktion `checkCategory` eine Fehlermeldung wirft, die `'Failed to aggregate questions'` enthält.
+
+Insgesamt stellen diese Testfälle das korrekte Verhalten des Moduls `GameServices` sicher, indem sie überprüfen, ob die Kategorieliste abgerufen wird, zufällige Fragen abgerufen werden und die Verfügbarkeit von Fragen für jede Kategorie und Schwierigkeit überprüft wird.
 
 
 
