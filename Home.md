@@ -5,6 +5,7 @@ Hier ist eine Übersicht aller verfügbaren Pages:
 - [Entwicklerdokumentation](Enticklerdokumentation-(WIP))
 - [Spielregeln](Spielregeln)
 - [Sprint Meeting Notes](Sprint-Meeting-Notes)
+- [Testing](Testing)
 - [Diagramme](Diagramme)
 
 Wähle eine Page aus, um weitere Informationen zu erhalten.
