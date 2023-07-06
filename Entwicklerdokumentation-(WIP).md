@@ -194,19 +194,28 @@ Beschreibe die verschiedenen API-Endpunkte, die in der Anwendung verfügbar sind
 Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
 
 ### Dokumentation der Tests
-Die Authentication und Registrierung testen wir mit HTTP-Tests. Diese werden uns dann über die VS-Code Extension 'REST Client' angezeigt.
 
-Die Unit- und Integrationstests werden mit dem Framework Jest getestet. 
-- Dafür installiere zuerst jest 'npm install jest'
-Jest ist ein weit verbreitetes JavaScript-Testframework, das Entwicklern dabei hilft, automatisierte Tests für ihre Anwendungen zu schreiben und auszuführen.
+Die Unit- und Integrationstests werden mit dem Jest-Framework durchgeführt. Jest ist ein weit verbreitetes JavaScript-Testframework, das Entwicklern dabei hilft, automatisierte Tests für ihre Anwendungen zu schreiben und auszuführen.
 
-Um die Unit tests zu testen wurde die Datenbank und einige Komponenten gemockt/simuliert mit jest.fn() und mock
-- Jest.fn() ist eine Funktion in Jest, mit der eine sogenannte Mock-Funktion erstellt wird, die das Verhalten einer realen Funktion nachahmen kann, um sie in Tests zu ersetzen oder zu überwachen.
-- Das Mocking bezieht sich auf die Technik, bei der reale Abhängigkeiten in einem Test durch simulierten Code ersetzt werden, um die Ausführung des Codes zu isolieren, kontrollieren und spezifische Szenarien zu testen, ohne von externen Faktoren abhängig zu sein.
+- Installation von Jest
+1. Navigiere im Terminal zum Backend-Verzeichnis deines Projekts.
+2. Führe den Befehl `npm install jest` aus, um das Jest-Framework zu installieren.
 
-- Um ein Test zu testen schreibe in den Terminal "npm test 'TestDateiName.test.js'"
-Man kann auch die Coverage prüfen, um zu sehen wie viel von dem Code wirklich genutzt wird.
-- Um die coverage zu testen schreibe 'npm test -- --coverage'
+- Ausführung von Tests
+Um die Tests auszuführen, verwende den Befehl `npm test` im Terminal. Jest sucht automatisch nach allen Dateien mit der Endung `.test.js` und führt diese aus.
+
+Beispiel: `npm test`
+
+Du kannst auch spezifische Testdateien ausführen, indem du den Dateinamen angibst:
+
+Beispiel: `npm test UserService.test.js`
+
+- Überprüfen der Code-Coverage
+Die Code-Coverage gibt an, wie viel Prozent des Codes von den Tests abgedeckt wird. Du kannst die Code-Coverage mit Jest überprüfen, indem du den Befehl `npm test -- --coverage` ausführst.
+
+Beispiel: `npm test -- --coverage`
+
+Dieser Befehl führt die Tests aus und zeigt die Code-Coverage in der Konsole an. Es werden detaillierte Informationen über den abgedeckten Code, nicht abgedeckten Code und Code, der überhaupt nicht getestet wurde, angezeigt.
 
 # 5. Websockets (Socket.io) <a name="websockets"></a>
 
