@@ -1,4 +1,5 @@
 In den Tests sieht man sehr oft 'mock' oder 'jest.fn()'
+
 Beim Testen können reale Abhängigkeiten wie Datenbanken oder externe APIs durch Mocks oder Simulatoren ersetzt werden. Jest bietet die Funktion jest.fn(), mit der Mock-Funktionen erstellt werden können, die das Verhalten einer realen Funktion nachahmen können.
 
 Beispiel für die Verwendung von jest.fn():
