@@ -197,23 +197,19 @@ Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkl
 
 Die Unit- und Integrationstests werden mit dem Jest-Framework durchgeführt. Jest ist ein weit verbreitetes JavaScript-Testframework, das Entwicklern dabei hilft, automatisierte Tests für ihre Anwendungen zu schreiben und auszuführen.
 
-- Installation von Jest
+Installation von Jest
 1. Navigiere im Terminal zum Backend-Verzeichnis deines Projekts.
 2. Führe den Befehl `npm install jest` aus, um das Jest-Framework zu installieren.
 
-- Ausführung von Tests
+Ausführung von Tests
 Um die Tests auszuführen, verwende den Befehl `npm test` im Terminal. Jest sucht automatisch nach allen Dateien mit der Endung `.test.js` und führt diese aus.
-
-Beispiel: `npm test`
-
+- Beispiel: `npm test`
 Du kannst auch spezifische Testdateien ausführen, indem du den Dateinamen angibst:
+- Beispiel: `npm test UserService.test.js`
 
-Beispiel: `npm test UserService.test.js`
-
-- Überprüfen der Code-Coverage
+Überprüfen der Code-Coverage
 Die Code-Coverage gibt an, wie viel Prozent des Codes von den Tests abgedeckt wird. Du kannst die Code-Coverage mit Jest überprüfen, indem du den Befehl `npm test -- --coverage` ausführst.
-
-Beispiel: `npm test -- --coverage`
+- Beispiel: `npm test -- --coverage`
 
 Dieser Befehl führt die Tests aus und zeigt die Code-Coverage in der Konsole an. Es werden detaillierte Informationen über den abgedeckten Code, nicht abgedeckten Code und Code, der überhaupt nicht getestet wurde, angezeigt.
 
