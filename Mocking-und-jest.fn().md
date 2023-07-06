@@ -3,11 +3,8 @@ Beim Testen können reale Abhängigkeiten wie Datenbanken oder externe APIs durc
 
 Beispiel für die Verwendung von jest.fn():
 
-const mockFunction = jest.fn();
-mockFunction.mockReturnValue('Mocked Value');
+![image](https://github.com/The-Older-Ones/general-project/assets/130102973/58e7a5bb-c0eb-4a51-991e-18ebb62415c5)
 
-expect(mockFunction()).toBe('Mocked Value');
-expect(mockFunction).toHaveBeenCalledTimes(1);
 
 Die Funktion jest.fn() erstellt eine Mock-Funktion, die das Verhalten der Originalfunktion nachahmen kann. Mit mockReturnValue() kann festgelegt werden, welchen Wert die Mock-Funktion zurückgeben soll. Mit toHaveBeenCalledTimes() kann überprüft werden, wie oft die Mock-Funktion aufgerufen wurde.
 
