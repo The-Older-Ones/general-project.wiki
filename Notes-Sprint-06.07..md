@@ -1,5 +1,5 @@
 # Neuer Ort
-* Donnerstag c212
+* Donnerstag C212
 * Freitag B401
 
 ## Frontend
