@@ -29,7 +29,7 @@
 * Was haben wir gelernt im Bezug auf Gaming/Entertainment, Gruppenarbeit, Zeit- und Ressourcenmanagement
 * Was war herausfordernd 
 * Was hat nicht wie geplant funktioniert
-* Wo haben wir unseren Plan geänert? (technisch oder aufgrund von Zeit)
+* Wo haben wir unseren Plan geändert? (technisch oder aufgrund von Zeit)
 ### Future Work
 * Was hätten wir mit mehr Zeit noch gemacht?
 * Was werden wir noch machen? (Future Features im Projekt)
