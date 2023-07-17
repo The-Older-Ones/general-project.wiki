@@ -25,13 +25,11 @@
    - Dokumentation der API-Endpunkte, ihrer Funktionen und erwarteten Parameter
    - Erläuterung der Datenbankmodelle und ihrer Beziehungen
    - Anleitungen zum Entwickeln, Testen und Bereitstellen des Backends
-   
 
 5. [Websockets (Socket.io)](#websockets-socketio)
    - Erklärung der Integration von Websockets mit Socket.io
    - Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
    - Anleitungen zur Verwendung von Websockets im Frontend und Backend
-   - Fett Events
    - Hinweise zur Skalierung und Leistungsoptimierung bei der Verwendung von Websockets
 
 6. [Fehlerbehandlung](#fehlerbehandlung)
@@ -79,44 +77,41 @@ Das Triviosa-Spielprojekt basiert auf dem MERN-Stack (MongoDB, Express.js, React
 Die Verwendung des MERN-Stacks ermöglicht eine effiziente Entwicklung von skalierbaren und reaktionsfähigen Anwendungen mit einer klaren Trennung von Frontend und Backend.
 
 
-
 # 2. Setup-Anleitung <a name="setup-anleitung"></a>
 
 ### Anforderungen an die Entwicklungsumgebung
 
 Um das Triviosa-Spielprojekt zu entwickeln und auszuführen, sind folgende Komponenten und Technologien erforderlich:
 
-- Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Für Entwicklungszwecke wird Version 16 verwendet
+- Node.js: Stellen Sie sicher, dass Node.js auf Ihrem System installiert ist. Sie können die neueste stabile Version von der offiziellen [Node.js-Website](https://nodejs.org/) herunterladen und installieren.
 
-#TODO WEITERE SCHRITTE ZUR INSTALLATION VON MONGODB ERFORDERLICH
-- MongoDB: Installieren Sie MongoDB auf Ihrem System, um die Datenbank für das Trivia-Spiel zu verwenden. Sie können MongoDB Community Edition von der offiziellen [MongoDB-Website](https://www.mongodb.com/) herunterladen und den Installationsanweisungen für Ihr Betriebssystem folgen.
-
-Falls es zu Versionproblemen kommen sollte, schauen Sie sich bitte die Sektion "Benötigte Abhängigkeiten mit Versionsnummer" an.
+- MongoDB: Installieren Sie MongoDB auf Ihrem System, um die Datenbank für das Spiel zu verwenden. Sie können MongoDB Community Edition von der offiziellen [MongoDB-Website](https://www.mongodb.com/) herunterladen und den Installationsanweisungen für Ihr Betriebssystem folgen.
 
 ### Installation und Konfiguration der Entwicklungsumgebung
 
-Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für das Trivia-Spielprojekt einzurichten:
+Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für das Spielprojekt einzurichten:
 
-1. Klone oder lade das Projekt herunter:
-   - Öffne ein Terminal oder eine Befehlszeile.
-   - Navigiere zum Zielverzeichnis, in dem du das Projekt speichern möchtest.
+1. Klone das Projekt:
    - Verwende den Befehl `git clone <Repository-URL>`, um das Projekt zu klonen.
     - Hier muss darauf geachtet werden, jeweils das Repository fürs Frontend ("frontend-project") und fürs Backend ("backend-projet") zu klonen.
-   - Falls du das Projekt heruntergeladen hast, entpacke das heruntergeladene Archiv in das Zielverzeichnis.
 
 2. Installiere Abhängigkeiten:
    - Navigiere im Terminal oder in der Befehlszeile jeweils zum Verzeichnis des Backends und des Frontends.
    - Führe den Befehl `npm install` aus, um die erforderlichen Abhängigkeiten für das Backend und das Frontend zu installieren.
 
 3. Konfiguration der Umgebungsvariablen (DIESE SEKTION KANN VORERST ÜBERSPRUNGEN WERDERN):
-   - Im Projektverzeichnis befindet sich eine `.env.example`-Datei.
-   - Erstelle eine Kopie dieser Datei und benenne sie in `.env` um.
-   - Passe die Werte in der `.env`-Datei an deine Entwicklungsumgebung an, z. B. die MongoDB-Verbindungsinformationen oder andere Konfigurationsoptionen.
+   - Im Backend Projektverzeichnis befindet sich eine `.env file.zip`-Datei.
+   - Diese Datei ist Passwortgeschützt und enthält die nötige `.env` Datei um die Anwendung starten zu können.
+   - Das Passwort kann bei uns angefragt werden.
 
 4. Starte die Entwicklungsserver:
    - Öffne zwei separate Terminalfenster oder -registerkarten.
    - Navigiere in einem Terminalfenster zum `backend`-Verzeichnis und führe den Befehl `npm start` aus, um den Backend-Server zu starten.
    - Navigiere im anderen Terminalfenster zum `frontend`-Verzeichnis und führe den Befehl `npm start` aus, um den Frontend-Entwicklungsserver zu starten.
+
+Nachdem du diese Schritte befolgt hast, sollte das Trivia-Spielprojekt lokal auf deiner Entwicklungsumgebung laufen.
+
+
 
 # 3. Frontend-Dokumentation <a name="frontend-dokumentation"></a>
 
@@ -329,43 +324,38 @@ Die Code-Coverage gibt an, wie viel Prozent des Codes von den Tests abgedeckt wi
 
 Dieser Befehl führt die Tests aus und zeigt die Code-Coverage in der Konsole an. Es werden detaillierte Informationen über den abgedeckten Code, nicht abgedeckten Code und Code, der überhaupt nicht getestet wurde, angezeigt.
 
-# 5. Websockets (Socket.io) <a name="websockets"></a>
+
+# 5. Websockets (Socket.io) <a name="websockets-socketio"></a>
 
 ### Erklärung der Integration von Websockets mit Socket.io
 
 Socket.io ist eine Bibliothek, die Echtzeitkommunikation über Websockets ermöglicht. Es bietet eine einfache Möglichkeit, bidirektionale Verbindungen zwischen Client und Server herzustellen. Die Integration von Socket.io in das Triviosa-Spielprojekt ermöglicht eine Echtzeitkommunikation für Funktionen wie Live-Updates, Benachrichtigungen oder Chat-Funktionen.
 
-### Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
-* `connected`: Wenn die Verbindung von einem Client mit einem Server erfolgreich hergestellt wurde, wird { message: "Connected successfully" } an den Client weitergegeben. Dieses Ereignis findet nach dem Frontend 'commit' Ereignis statt.
-* `gameCreated`: Dieses Ereignis wird nach dem 'createGame' Ereignis aus dem Frontend ausgelöst. Alle Zuhörer erhalten folgende Informationen: 'gameId' mit dem Lobbycode, 'socketId' mit der Id des spielers der das Spiel erstellt hat, 'hostName' der Name des Hosts und 'settings' der die Liste der Kategorien, Spieleranzahl und die Rundenanzahl enthält. Dieses Ereignis findet nach dem Frontend 'createGame' Ereignis statt.
-* `error`: Dieses Ereignis wird nach einem Fehler ausgelöst. Es gibt den 'warning'-Error, der nur eine Warnung mit ienem Fehler anzeigt und den 'critical'-Error, der die App zum stoppen bringt.
-* `playerLeft`: Dieses Ereignis wird einen Broadcast an alle Spieler mit der 'playerId' des verlassenen Spielers. Das startet nach dem Frontend 'disconnect' Ereignis.
-* `joinedLobby`: Dieses Ereignis wird nach 'joinLobby' aus dem Frontend aufgerufen. Es übermittelt die 'GameId' des Spielers der beigetreten ist. die 'socketId', und die 'settings'. Dieses Event startet nach dem Frontend 'joinLobby' Ereignis.
-* `playerJoined`: Dieses Ereignis schickt als Broadcast die 'playerId' des beigetretenen Spielers an alle Spieler in der Lobby. Nach dem 'joinedLobby' Ereignis startet dieser.
-* `updatedHost`: Dieses Ereignis wird bis auf den auslösenden Spieler allen gesendet. Es wird ein neuer Host erstellt. Nach dem Frontend 'updatehost' Ereignis startet dieses Event.
-* `updatedRounds`: Dieses Ereignis startet nach dem Frontend 'setRounds' Ereignis. Es wird an alle Spieler die Rundenanzahl per Broadcast übermittelt.
-* `updatedPlayerNumber`: Dieses Ereignis startet nach dem Frontend 'setPlayerNumber' Event. Per Braodcast wird hier die Spieleranzahl weitergegeben.
-* `updatedExtension`: Dieses Ereignis findet nach dem Frontend 'setExtension' statt. Es sendet per Broadcast einen Boolean Wert, ob es eine extended Round geben soll bei einem Unendschieden.
-* `startedGame`: Dieses Ereignis passiert nach dem 'startGame' Event. Es übermittelt die Liste mit den ausgewählten Kategorien.
-* `givenQuestion`: Dieses Ereignis startet nach dem Frontend 'giveQuestion' Ereignis. Dieses Event gibt per Broadcast allen Spielern  die ausgewählte Frage mit dem Schwirigkeitsgrad, der Kategorie, und die Antworten in einer random Reihenfolge.
-* `playerAnswered`: Dieses Ereignis startet nach dem Frontend 'setAnswer' Event. Über einen Broadcast wird die PlayerId weitergegeben.
-* `resetLobby`: Dieses Ereignis resettet das Spiel wenn es zuende ist oder wenn sich nur noch ein Spieler in der Lobby befindet.
-* `gameFinished`: Dieses Ereignis wird ausgelöst wenn das Spiel zu Ende ist. Jedem Spieler wird ein Array mit den Punkten jedes spielers angezeigt.
-* `gameExtended`: dieses Ereignis tritt ein, wenn der 1. Platz ein gleichstand ist. Per Default wird dann eine Runde mehr gespielt.
-* `roundFinished`: Dieses Ereignis zeigt nach jeder Runde die korrekt Antwort der Frage an, wie viele Runden übrig sind und die aktualisierte Bestenliste mit den Punkten.
-* `synchronizedLobby`: Diese Ereignis wird ausgelöst, um allen Spielern die selbe Lobby anzuzeigen. Das heißt die selben Kategorien bei der Punkteauswahl und auch die selbe Frage mit den Antwortmöglichkeiten.
-
-### TODO: Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
+### Beschreibung der implementierten Ereignisse (Events) und ihrer Funktionalitäten
 
 Im Trivia-Spielprojekt werden verschiedene Ereignisse (Events) über Websockets mit Socket.io implementiert. Hier sind einige Beispiele für implementierte Ereignisse und ihre Funktionalitäten:
 
-- `connect`: Dieses Ereignis wird ausgelöst, wenn ein Client sich mit dem Server verbinden möchte.
-- `joinGame`: Dieses Ereignis wird ausgelöst, wenn ein Benutzer einem Spiel beitreten möchte. Es ermöglicht die Verbindung des Benutzers mit dem Spielraum und die Zuweisung einer eindeutigen Spiel- oder Benutzer-ID.
-- `startGame`: Dieses Ereignis wird ausgelöst, um das Spiel zu starten, nachdem alle Spieler bereit sind. Es sendet das Spielstartsignal an alle verbundenen Spieler.
-- `submitAnswer`: Dieses Ereignis wird ausgelöst, wenn ein Spieler seine Antwort auf eine gestellte Frage einreicht. Es übermittelt die Antwort an den Server zur Auswertung.
-- `updateScore`: Dieses Ereignis wird ausgelöst, um die Punktzahl eines Spielers zu aktualisieren und an alle verbundenen Spieler zu übertragen.
-- `endGame`: Dieses Ereignis wird ausgelöst, um das Spiel zu beenden und die Ergebnisse anzuzeigen.
-Diese sind nur einige Beispiele für Ereignisse, die in der Anwendung implementiert werden können. Passe sie entsprechend deinen Anforderungen an.
+- `error`: Dieses Ereignis wird ausgelöst, wenn ein Fehler auftritt. Der Fehler wird in der Konsole protokolliert und spezielle Behandlungen werden für bestimmte Fehler durchgeführt.
+- `connected` und `disconnect`: Diese Ereignisse werden ausgelöst, wenn der Client eine Verbindung zum Server herstellt oder diese trennt.
+- `reconnect`: Dieses Ereignis wird ausgelöst, wenn der Client versucht, eine unterbrochene Verbindung zum Server wiederherzustellen.
+- `playerLeft`: Dieses Ereignis wird ausgelöst, wenn ein Spieler das Spiel verlässt. Es aktualisiert die Redux-Store-Daten entsprechend.
+- `updatedHost`: Dieses Ereignis wird ausgelöst, wenn ein neuer Host für das Spiel festgelegt wurde. Es aktualisiert die Redux-Store-Daten entsprechend.
+- `updatedRounds` und `updatedPlayerNumber`: Diese Ereignisse werden ausgelöst, wenn die Anzahl der Runden oder Spieler aktualisiert wurde. Sie aktualisieren die Redux-Store-Daten entsprechend.
+- `gameCreated` und `startedGame`: Diese Ereignisse werden ausgelöst, wenn ein neues Spiel erstellt oder gestartet wurde. Sie aktualisieren die Redux-Store-Daten und leiten den Benutzer zu den entsprechenden Seiten um.
+- `joinedLobby` und `playerJoined`: Diese Ereignisse werden ausgelöst, wenn ein Spieler einer Lobby beitritt. Sie aktualisieren die Redux-Store-Daten entsprechend.
+- `givenQuestion`: Dieses Ereignis wird ausgelöst, wenn eine Frage an den Spieler gesendet wird. Es aktualisiert die Redux-Store-Daten und leitet den Benutzer zur Quiz-Seite um.
+- `roundFinished`: Dieses Ereignis wird ausgelöst, wenn eine Runde beendet wurde. Es aktualisiert die Redux-Store-Daten und leitet den Benutzer zur Punktauswahl-Seite um.
+- `synchronizedLobby`: Dieses Ereignis wird ausgelöst, um den Zustand der Lobby zwischen den Spielern zu synchronisieren. Es aktualisiert die Redux-Store-Daten entsprechend.
+
+Es sind auch mehrere Ereignisse implementiert, die vom Client an den Server gesendet werden:
+
+- `connect` und `disconnect`: Diese Methoden stellen eine Verbindung zum Server her oder trennen diese.
+- `createGame`: Diese Methode sendet ein Ereignis zum Server, um ein neues Spiel zu erstellen.
+- `joinLobby`: Diese Methode sendet ein Ereignis zum Server, um einer Spiellobby beizutreten.
+- `updateHost`, `setRounds` und `setPlayerNumber`: Diese Methoden senden Ereignisse zum Server, um den Host des Spiels, die Anzahl der Runden oder die Anzahl der Spieler zu aktualisieren.
+- `startGame`: Diese Methode sendet ein Ereignis zum Server, um ein Spiel zu starten.
+- `giveQuestion` und `setAnswer`: Diese Methoden senden Ereignisse zum Server, um eine Frage anzufordern oder eine Antwort zu setzen.
+- `lobbySynchro`: Diese Methode sendet ein Ereignis zum Server, um den Zustand der Lobby zu synchronisieren.
 
 ### Anleitungen zur Verwendung von Websockets im Frontend und Backend
 
@@ -384,19 +374,6 @@ Hier sind Anleitungen zur Verwendung von Websockets mit Socket.io im Frontend un
 - Initialisiere den Socket.io-Server und binde ihn an den Express.js-Server.
 - Registriere Ereignishandler für empfangene Ereignisse von den verbundenen Clients.
 - Sende Ereignisse an spezifische Clients oder an alle verbundenen Clients.
-
-Passe diese Anleitungen entsprechend deinem Projekt an und implementiere die erforderlichen Ereignisse und deren Logik.
-
-### Hinweise zur Skalierung und Leistungsoptimierung bei der Verwendung von Websockets
-
-Bei der Verwendung von Websockets und Socket.io ist es wichtig, die Skalierung und Leistung der Anwendung zu berücksichtigen. Hier sind einige Hinweise zur Skalierung und Leistungsoptimierung:
-
-- Implementiere Caching-Strategien, um häufig verwendete Daten zu puffern und die Anzahl der Datenbankzugriffe zu reduzieren.
-- Verwende asynchrone Operationen und optimiere Datenbankabfragen, um die Antwortzeit zu verbessern.
-- Implementiere eine horizontale Skalierung, indem du mehrere Instanzen des Servers bereitstellst und Load Balancing einsetzt.
-- Überwache und analysiere die Leistung der Websocket-Verbindungen, um Engpässe oder Probleme frühzeitig zu erkennen und zu beheben.
-
-Berücksichtige diese Hinweise bei der Entwicklung und Skalierung deiner Anwendung, um eine optimale Leistung und Stabilität zu gewährleisten.
 
 
 # 6. Fehlerbehandlung <a name="fehlerbehandlung"></a>
@@ -440,4 +417,3 @@ Im Folgenden findest du eine Liste von Ressourcen, Tools, Bibliotheken und exter
 Diese Ressourcen bieten umfangreiche Informationen, Tutorials und Beispiele für die Verwendung der genannten Tools, Bibliotheken und Technologien. Sie können als Nachschlagewerk und Leitfaden dienen, um Fragen zu beantworten und Herausforderungen während der Entwicklung zu überwinden.
 
 Es ist wichtig, die Dokumentation der verwendeten Tools und Bibliotheken zu lesen und auf dem neuesten Stand zu halten, da diese kontinuierlich aktualisiert werden und neue Funktionen oder Verbesserungen enthalten können.
-
