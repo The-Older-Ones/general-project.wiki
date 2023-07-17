@@ -309,9 +309,6 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 }, { timestamps: true })
  ```
 
-# TODO
-Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
-
 ### Dokumentation der Tests
 
 Die Unit- und Integrationstests werden mit dem Jest-Framework durchgeführt. Jest ist ein weit verbreitetes JavaScript-Testframework, das Entwicklern dabei hilft, automatisierte Tests für ihre Anwendungen zu schreiben und auszuführen.
