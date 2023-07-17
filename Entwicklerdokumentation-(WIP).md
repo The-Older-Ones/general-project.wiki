@@ -159,6 +159,7 @@ Die Anwendung verwendet Redux Toolkit für das State-Management. Der zentrale Re
 Das Backend des Triviosa-Spielprojekts basiert auf dem Node.js-Framework und verwendet Express.js als Webframework. Hier ist eine Übersicht über die wichtigsten Ordner und Dateien in der Backend-Codebasis:
 - `server.js`: Die Hauptdatei, die den Express-Server initialisiert und konfiguriert.
 - `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
+- `endpoints/game/GameController`: Enthält die Spiellogik der Anwendung.
 - `database`: Dieser Ordner enthält die Datei zum Verbindungsaufbau, sowie Unterordner zum Initialisieren, der Datenbank.
 - `logs`: Dieser Ordner enthält, falls in der config aktiviert, die Log-Files.
 
