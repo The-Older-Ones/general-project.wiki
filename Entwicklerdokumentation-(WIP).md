@@ -222,7 +222,7 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
     }
 )
  ```
-- Question Model
+- Question Model : Momentanes Datenbankmodel der gespeicherten Fragen. Dieses ist noch nicht entgültig und wird im späteren Entwicklungsprozesses geändert.
  ```
 ({
     category: { type: String, required: true },
