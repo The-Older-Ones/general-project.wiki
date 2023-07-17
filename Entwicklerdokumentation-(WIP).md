@@ -1,4 +1,4 @@
-# Inhaltsverzeichnis d
+# Inhaltsverzeichnis
 
 1. [Einführung](#einführung)
    - Projektbeschreibung
