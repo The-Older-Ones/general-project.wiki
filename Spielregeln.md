@@ -16,4 +16,4 @@
 
 ## Abschluss
 * Nachdem alle Runden gespielt worden sind, wird der finale Scoreboard angezeigt.
-* Mit "Back to Home", landet man wieder auf die Start-Seite.
+* Mit "Back to Home", landet man wieder auf der Start-Seite.
