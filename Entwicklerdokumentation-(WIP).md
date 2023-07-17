@@ -94,7 +94,7 @@ Folgen Sie den unten aufgeführten Schritten, um die Entwicklungsumgebung für d
    - Navigiere im Terminal oder in der Befehlszeile jeweils zum Verzeichnis des Backends und des Frontends.
    - Führe den Befehl `npm install` aus, um die erforderlichen Abhängigkeiten für das Backend und das Frontend zu installieren.
 
-3. Konfiguration der Umgebungsvariablen (DIESE SEKTION KANN VORERST ÜBERSPRUNGEN WERDERN):
+3. Konfiguration der Umgebungsvariablen:
    - Im Backend Projektverzeichnis befindet sich eine `.env file.zip`-Datei.
    - Diese Datei ist Passwortgeschützt und enthält die nötige `.env` Datei um die Anwendung starten zu können.
    - Das Passwort kann bei uns angefragt werden.
