@@ -193,13 +193,21 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 
 - authentication
     - Funktion : Endpunkt um den Login zu realisieren und einen Token bei erfolgreicher Anmeldung zu erhalten.
+    - Request Type : GET
     - Request Header: Authorization: `Basic ${Base64(${userID}:${password})}`
     - Response:
         - Code 200: Erfolgreiche Anmeldung mit Token im Header : `"Authorization", "Bearer ${token}"`
         - Code 400: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
         - Code 401: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
-- game:
 - user:
+    - Funktion : Endpunkt zum Anlegen / Registrieren eines neuen Users.
+    - Request Type : POST
+    - Request Body : JSON.stringify(Authorization: `Basic ${Base64(${userID}:${password})}`)
+    - Response:
+        - Code 201: Erfolgreiche Registrierung mit Userdaten im Body : `{userID,email,profilePicture,isVerified,isAdministrator}`
+        - Code 400: Fehlgeschlagene Registrierung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
+
+- game:
 
 ### Erläuterung der Datenbankmodelle und ihrer Beziehungen
 
