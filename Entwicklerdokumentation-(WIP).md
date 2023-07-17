@@ -186,7 +186,8 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 
 - Node.js: Eine JavaScript-Laufzeitumgebung, die serverseitiges JavaScript ermöglicht.
 - Express.js: Ein schnelles und flexibles Webframework für Node.js, das den Aufbau von APIs und die Behandlung von Routen vereinfacht.
-- MongoDB: Eine dokumentenorientierte NoSQL-Datenbank, die für die Speicherung von Spielinformationen und Benutzerdaten verwendet wird.
+- Mongoose: Eine Node.js-Bibliothek, die das Arbeiten mit MongoDB vereinfacht und eine objektorientierte Modellierung von Daten ermöglicht.
+- Socket.io: Ermöglicht die Echtzeitkommunikation zwischen Servern und Clients ermöglicht, indem sie eine bidirektionale, ereignisgesteuerte Kommunikation über WebSockets bereitstellt.
 
 ### Dokumentation der API-Endpunkte
 
