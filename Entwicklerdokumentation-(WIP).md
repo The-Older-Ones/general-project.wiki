@@ -235,7 +235,7 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 {timestamps: true}
 )
  ```
-- User Model : 
+- User Model : Momentanes Datenbankmodel des gespeicherten Users. Zur zeit befinden sich email, profilePicture und isVerified in Entwicklung und werden im aktuellen Main Branch nicht genutzt.
  ```
 ({
   userID: {
