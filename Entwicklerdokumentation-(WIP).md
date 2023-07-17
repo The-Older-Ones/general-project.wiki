@@ -191,8 +191,15 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 
 ### Dokumentation der API-Endpunkte
 
-# TODO
-Beschreibe die verschiedenen API-Endpunkte, die in der Anwendung verfügbar sind. Erläutere ihre Funktionen, die erwarteten Parameter, mögliche Antwortcodes und -formate. Verwende klare Beispiele und beschreibe den erwarteten Datenfluss zwischen Client und Server.
+- authentication
+    - Funktion : Endpunkt um den Login zu realisieren und einen Token bei erfolgreicher Anmeldung zu erhalten.
+    - Request Header: Authorization: `Basic ${btoa(`${userID}:${password}`)}`
+    - Response:
+        - Code 200: Erfolgreiche Anmeldung mit Token im Header : `"Authorization", "Bearer ${token}"`
+        - Code 400: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld :´Error´
+        - Code 401: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld :´Error´
+- game:
+- user:
 
 ### Erläuterung der Datenbankmodelle und ihrer Beziehungen
 
