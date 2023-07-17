@@ -210,9 +210,9 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 - game:
  - Funktion : Siehe 5. Websockets & Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
 
-### Erläuterung der Datenbankmodelle und ihrer Beziehungen
+### Erläuterung der Datenbankmodelle
 
-- CategoryList Model : Eine Liste die alle unterschiedlichen Kategorien der in der Datenbank gespeicherten Fragen enthält
+- Category Model : Eine Liste die alle unterschiedlichen Kategorien der in der Datenbank gespeicherten Fragen enthält
  ``` 
 ({
     list: { type: Array, required: true },
@@ -222,13 +222,92 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
     }
 )
  ```
-
-
-
-
-- List Model : 
-- Question Model : 
+- Question Model
+ ```
+({
+    category: { type: String, required: true },
+    type: { type: String, required: true },
+    difficulty: { type: String, required: true },
+    question: { type: String, required: true },
+    correct_answer: { type: String, required: true },
+    incorrect_answers: { type: Array, required: true },
+},
+{timestamps: true}
+)
+ ```
 - User Model : 
+ ```
+({
+  userID: {
+    type: String,
+    unique: true,
+    required: true,
+    minlength: 4,
+    validate: {
+      validator: function (v) {
+        return /^[a-zA-Z0-9_-]*$/.test(v);
+      },
+      message: 'UserID contains invalid characters',
+    },
+  },
+  email: {
+    type: String,
+    // unique: true,
+    //required: true,
+    validate: {
+      validator: function (v) {
+        return /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/.test(v);
+      },
+      message: 'Please enter a valid email address',
+    },
+  },
+  password: {
+    type: String,
+    required: true,
+    minlength: [8,'Password is shorter than the minimum allowed length (8).'],
+    validate: {
+      validator: function (v) {
+        const passRegex = /^[\x00-\x7F]*$/;
+        return passRegex.test(v);
+
+      },
+      message: 'Please enter a valid password'
+    }
+  },
+  isAdministrator: {
+    type: Boolean,
+    default: false
+  },
+  profilePicture: {
+    data: {
+      type: Buffer,
+      validate: [
+        {
+          validator: function (v) {
+            return v.length <= 6000000;
+          },
+          message: 'Profile picture is more than 6 MB',
+        },
+      ],
+    },
+    contentType: {
+      type: String,
+      validate: [
+        {
+          validator: function (v) {
+            return /^image\/(png|jpeg|gif)$/.test(v);
+          },
+          message: 'Please upload a valid image file (png, jpeg or gif)',
+        },
+      ],
+    },
+  },
+  isVerified: {
+    type: Boolean,
+    default: false
+  }
+}, { timestamps: true })
+ ```
 
 # TODO
 Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
