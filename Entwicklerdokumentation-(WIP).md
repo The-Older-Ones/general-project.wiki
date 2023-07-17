@@ -159,6 +159,8 @@ Die Anwendung verwendet Redux Toolkit für das State-Management. Der zentrale Re
 Das Backend des Triviosa-Spielprojekts basiert auf dem Node.js-Framework und verwendet Express.js als Webframework. Hier ist eine Übersicht über die wichtigsten Ordner und Dateien in der Backend-Codebasis:
 - `server.js`: Die Hauptdatei, die den Express-Server initialisiert und konfiguriert.
 - `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
+- `database`: Dieser Ordner enthält die Datei zum Verbindungsaufbau, sowie Unterordner zum Initialisieren, der Datenbank.
+- `logs`: Dieser Ordner enthält, falls in der config aktiviert, die Log-Files.
 
 Zudem befinden sich unter dem `endpoints` Ordner, jeweils noch Unterordner, welche nach Entitäten aufgeteilt sind. In jedem Entitätsordner wie z.B. `user` befinden sich dann die Controller, Modelle und Routen zu dieser Entität.
 
@@ -166,11 +168,13 @@ Zudem befinden sich unter dem `endpoints` Ordner, jeweils noch Unterordner, welc
 
 Die Ordnerstruktur des Backends ist so organisiert, dass eine klare Trennung der Verantwortlichkeiten ermöglicht wird. Hier ist eine Beschreibung einiger Hauptordner und ihrer Funktionen:
 
-- `certificates`: Enthält die Zertifikate für HTTPS.
 - `config`: Hier werden die Controller-Funktionen implementiert, die die Logik für die API-Endpunkte enthalten.
 - `database`: Enthält die db.js für die Implementierung der MongoDB Datenbank.
+- `database/TriviaQuestions`: Enthält die Modelle sowie die Initialisierungsdatei: "QuestionInit.js" der Triviosa Fragen.
+- `database/TriviaQuestions/InitialQuestions`: Enthält Trivia Fragen im JSON Format in der Struktur des QuestionModel.js.
 - `endpoints`: Dieser Ordner enthält die API-Endpunktdefinitionen und deren Routenbehandlung.
 - `endpoints/authentication`: Dieser Ordner enthält die Controller und Routen für die Registrierung.
+- `endpoints/game`: Dieser Ordner enthält die Connection sowie Controller und Service der Socket.io Verbindung.
 - `endpoints/tests`: Dieser Ordner enthält die Tests für die Authentifizierung, Registrierung und Integrationstest.
 - `endpoints/user`: Dieser Ordner enthält die Controller, Routen und Modelle für den User.
 - `endpoints/utils`: Dieser Ordner enthält Hilfsfunktionen für die Registrierung.
