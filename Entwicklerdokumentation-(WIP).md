@@ -193,11 +193,11 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
 
 - authentication
     - Funktion : Endpunkt um den Login zu realisieren und einen Token bei erfolgreicher Anmeldung zu erhalten.
-    - Request Header: Authorization: `Basic ${btoa(`${userID}:${password}`)}`
+    - Request Header: Authorization: `Basic ${btoa(${userID}:${password})}`
     - Response:
         - Code 200: Erfolgreiche Anmeldung mit Token im Header : `"Authorization", "Bearer ${token}"`
-        - Code 400: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld :´Error´
-        - Code 401: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld :´Error´
+        - Code 400: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
+        - Code 401: Fehlgeschlagene Anmeldung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
 - game:
 - user:
 
