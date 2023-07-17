@@ -2,7 +2,7 @@
 
 Hier ist eine Übersicht aller verfügbaren Pages:
 
-- [Entwicklerdokumentation](Entwicklerdokumentation-(WIP))
+- [Entwicklerdokumentation](Entwicklerdokumentation)
 - [Spielregeln](Spielregeln)
 - [Sprint Meeting Notes](Sprint-Meeting-Notes)
 - [Testing](Testing)
