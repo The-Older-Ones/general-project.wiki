@@ -208,10 +208,27 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
         - Code 400: Fehlgeschlagene Registrierung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
 
 - game:
- - Funktion : Endpunkt zur Verbindungsherstellung mit Socket des Backend Servers.
- Weitere Funktionalitäten zu finden unter : 5. Websockets / Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
+ - Funktion : Siehe 5. Websockets & Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
 
 ### Erläuterung der Datenbankmodelle und ihrer Beziehungen
+
+- CategoryList Model : Eine Liste die alle unterschiedlichen Kategorien der in der Datenbank gespeicherten Fragen enthält
+ ``` 
+({
+    list: { type: Array, required: true },
+},
+    {
+        timestamps: true,
+    }
+)
+ ```
+
+
+
+
+- List Model : 
+- Question Model : 
+- User Model : 
 
 # TODO
 Beschreibe die Datenbankmodelle, die in der Anwendung verwendet werden, und erkläre ihre Struktur, Felder und Beziehungen. Verwende Diagramme oder Beispiele, um die Datenbankstruktur und ihre Zusammenhänge zu verdeutlichen.
