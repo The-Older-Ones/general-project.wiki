@@ -208,7 +208,7 @@ Das Backend des Trivia-Spielprojekts verwendet verschiedene Bibliotheken und Fra
         - Code 400: Fehlgeschlagene Registrierung mit Fehlermeldung im Body im JSON Format unter dem Feld : `Error`
 
 - game:
- - Funktion : Siehe 5. Websockets & Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
+    - Funktion : Siehe 5. Websockets & Beschreibung der backendseitigen Ereignisse (Events) und ihrer Funktionalitäten
 
 ### Erläuterung der Datenbankmodelle
 
